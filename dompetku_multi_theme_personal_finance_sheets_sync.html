@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="batman">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dompetku. — Personal Finance & Multi-Theme Ledger</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js for Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Google Fonts covering all 9 distinct theme personalities -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Mali:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. BASE CSS VARIABLES & STRUCTURAL THEME TOKENS
+       Each theme overrides geometry, fonts, surface patterns, borders, & colors
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-pattern: none;
+      --bg-pattern-size: 24px 24px;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f1f5f9;
+      --bg-input: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --border-width: 1px;
+      --border-style: solid;
+      --radius-card: 16px;
+      --radius-btn: 10px;
+      --radius-input: 10px;
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      --accent-primary: #10b981;
+      --accent-secondary: #0ea5e9;
+      --color-income: #10b981;
+      --color-expense: #ef4444;
+      --color-savings: #6366f1;
+      --color-net: #0ea5e9;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --header-transform: none;
+      --letter-spacing-display: -0.02em;
+    }
+
+    /* ---------------- THEME 1: DEFAULT (Clean Modern SaaS) ---------------- */
+    [data-theme="default"] {
+      --bg-page: #f4f6f9;
+      --bg-pattern: radial-gradient(#cbd5e1 1px, transparent 1px);
+      --bg-pattern-size: 24px 24px;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-input: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --border-width: 1px;
+      --radius-card: 18px;
+      --radius-btn: 12px;
+      --radius-input: 12px;
+      --shadow-card: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+      --accent-primary: #059669;
+      --accent-secondary: #2563eb;
+      --color-income: #059669;
+      --color-expense: #e11d48;
+      --color-savings: #4f46e5;
+      --color-net: #0284c7;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ---------------- THEME 2: DARK (Sleek Midnight Minimal) ---------------- */
+    [data-theme="dark"] {
+      --bg-page: #0b0e14;
+      --bg-pattern: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      --bg-pattern-size: 28px 28px;
+      --bg-card: #131822;
+      --bg-card-alt: #1a2130;
+      --bg-input: #0f131c;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #232d42;
+      --border-width: 1px;
+      --radius-card: 14px;
+      --radius-btn: 10px;
+      --radius-input: 10px;
+      --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+      --accent-primary: #34d399;
+      --accent-secondary: #818cf8;
+      --color-income: #34d399;
+      --color-expense: #fb7185;
+      --color-savings: #818cf8;
+      --color-net: #38bdf8;
+      --font-display: 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* ---------------- THEME 3: BATMAN (WayneTech / Batcomputer Tactical HUD) ---------------- */
+    [data-theme="batman"] {
+      --bg-page: #07080b;
+      --bg-pattern:
+        linear-gradient(to right, rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 158, 11, 0.04) 1px, transparent 1px);
+      --bg-pattern-size: 36px 36px;
+      --bg-card: #0e1117;
+      --bg-card-alt: #151a23;
+      --bg-input: #090b10;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --border-color: rgba(245, 158, 11, 0.32);
+      --border-width: 1px;
+      --radius-card: 2px;
+      --radius-btn: 2px;
+      --radius-input: 2px;
+      --shadow-card: 0 0 0 1px rgba(245, 158, 11, 0.08), 0 12px 32px rgba(0, 0, 0, 0.85);
+      --accent-primary: #f59e0b;
+      --accent-secondary: #38bdf8;
+      --color-income: #eab308;
+      --color-expense: #ef4444;
+      --color-savings: #38bdf8;
+      --color-net: #f59e0b;
+      --font-display: 'Rajdhani', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --header-transform: uppercase;
+      --letter-spacing-display: 0.06em;
+    }
+
+    [data-theme="batman"] .theme-card {
+      position: relative;
+      background-image: linear-gradient(135deg, rgba(245, 158, 11, 0.04) 0%, transparent 45%);
+    }
+    [data-theme="batman"] .theme-card::before,
+    [data-theme="batman"] .theme-card::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+    [data-theme="batman"] .theme-card::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid #f59e0b;
+      border-left: 2px solid #f59e0b;
+    }
+    [data-theme="batman"] .theme-card::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid #f59e0b;
+      border-right: 2px solid #f59e0b;
+    }
+
+    /* ---------------- THEME 4: FUTURISTIK (Cyber-HUD / Orbital OS) ---------------- */
+    [data-theme="futuristik"] {
+      --bg-page: #040711;
+      --bg-pattern:
+        repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.03) 0px, rgba(0, 240, 255, 0.03) 1px, transparent 1px, transparent 4px),
+        radial-gradient(circle at 80% 10%, rgba(255, 42, 133, 0.12), transparent 40%);
+      --bg-pattern-size: 100% 4px, 100% 100%;
+      --bg-card: rgba(10, 18, 36, 0.92);
+      --bg-card-alt: #101f3d;
+      --bg-input: #060d1f;
+      --text-primary: #e0f7ff;
+      --text-secondary: #7dd3fc;
+      --text-muted: #38bdf8;
+      --border-color: rgba(0, 240, 255, 0.45);
+      --border-width: 1px;
+      --radius-card: 0px;
+      --radius-btn: 0px;
+      --radius-input: 0px;
+      --shadow-card: 0 0 18px rgba(0, 240, 255, 0.12), inset 0 0 20px rgba(0, 240, 255, 0.04);
+      --accent-primary: #00f0ff;
+      --accent-secondary: #ff2a85;
+      --color-income: #00f0ff;
+      --color-expense: #ff2a85;
+      --color-savings: #a855f7;
+      --color-net: #22d3ee;
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Share Tech Mono', monospace;
+      --font-mono: 'Share Tech Mono', monospace;
+      --header-transform: uppercase;
+      --letter-spacing-display: 0.08em;
+    }
+
+    [data-theme="futuristik"] .theme-card {
+      clip-path: polygon(0 12px, 12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px));
+      border-left: 3px solid #00f0ff;
+    }
+
+    /* ---------------- THEME 5: CUTE (Pastel Strawberry Bento / Kawaii) ---------------- */
+    [data-theme="cute"] {
+      --bg-page: #fff5f8;
+      --bg-pattern: radial-gradient(#fbcfe8 2px, transparent 2px);
+      --bg-pattern-size: 22px 22px;
+      --bg-card: #ffffff;
+      --bg-card-alt: #ffe4ee;
+      --bg-input: #fff9fb;
+      --text-primary: #59253a;
+      --text-secondary: #8c4a63;
+      --text-muted: #c0849c;
+      --border-color: #f472b6;
+      --border-width: 2px;
+      --radius-card: 26px;
+      --radius-btn: 999px;
+      --radius-input: 16px;
+      --shadow-card: 0 6px 0px #f9a8d4;
+      --accent-primary: #ec4899;
+      --accent-secondary: #8b5cf6;
+      --color-income: #10b981;
+      --color-expense: #f43f5e;
+      --color-savings: #a855f7;
+      --color-net: #ec4899;
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-mono: 'Fredoka', sans-serif;
+      --letter-spacing-display: 0.01em;
+    }
+
+    /* ---------------- THEME 6: CATS (Neko Cafe / Cozy Cat Journal) ---------------- */
+    [data-theme="cats"] {
+      --bg-page: #fbf6ee;
+      --bg-pattern: radial-gradient(#e6d5be 1.5px, transparent 1.5px);
+      --bg-pattern-size: 24px 24px;
+      --bg-card: #fffdf9;
+      --bg-card-alt: #f5ebd9;
+      --bg-input: #fbf7f0;
+      --text-primary: #3e2c23;
+      --text-secondary: #745849;
+      --text-muted: #a68b7b;
+      --border-color: #d6bfa9;
+      --border-width: 2px;
+      --radius-card: 22px;
+      --radius-btn: 14px;
+      --radius-input: 14px;
+      --shadow-card: 0 5px 0px #e2cdb5;
+      --accent-primary: #d97706;
+      --accent-secondary: #b45309;
+      --color-income: #16a34a;
+      --color-expense: #dc2626;
+      --color-savings: #d97706;
+      --color-net: #92400e;
+      --font-display: 'Mali', cursive, sans-serif;
+      --font-body: 'Quicksand', sans-serif;
+      --font-mono: 'Quicksand', sans-serif;
+    }
+
+    [data-theme="cats"] .kpi-card {
+      position: relative;
+      overflow: visible !important;
+    }
+    [data-theme="cats"] .kpi-card::before,
+    [data-theme="cats"] .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 16px;
+      height: 14px;
+      background: var(--bg-card);
+      border-top: 2px solid var(--border-color);
+      border-left: 2px solid var(--border-color);
+      border-right: 2px solid var(--border-color);
+      border-radius: 6px 6px 0 0;
+      z-index: 0;
+    }
+    [data-theme="cats"] .kpi-card::before {
+      left: 18px;
+      transform: rotate(-14deg);
+    }
+    [data-theme="cats"] .kpi-card::after {
+      left: 38px;
+      transform: rotate(14deg);
+    }
+
+    /* ---------------- THEME 7: NARUTO (Konoha Shinobi Scroll / Chakra UI) ---------------- */
+    [data-theme="naruto"] {
+      --bg-page: #18191c;
+      --bg-pattern: repeating-linear-gradient(45deg, rgba(249, 115, 22, 0.04) 0, rgba(249, 115, 22, 0.04) 2px, transparent 2px, transparent 14px);
+      --bg-pattern-size: 20px 20px;
+      --bg-card: #22252b;
+      --bg-card-alt: #2c3038;
+      --bg-input: #191b20;
+      --text-primary: #fff7ed;
+      --text-secondary: #fdba74;
+      --text-muted: #9ca3af;
+      --border-color: #f97316;
+      --border-width: 2px;
+      --radius-card: 8px;
+      --radius-btn: 6px;
+      --radius-input: 6px;
+      --shadow-card: 0 6px 0px #9a3412;
+      --accent-primary: #f97316;
+      --accent-secondary: #3b82f6;
+      --color-income: #22c55e;
+      --color-expense: #ef4444;
+      --color-savings: #38bdf8;
+      --color-net: #f97316;
+      --font-display: 'Chakra Petch', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Chakra Petch', sans-serif;
+      --header-transform: uppercase;
+      --letter-spacing-display: 0.04em;
+    }
+
+    /* ---------------- THEME 8: KAKASHI (ANBU / Copy Ninja Stealth) ---------------- */
+    [data-theme="kakashi"] {
+      --bg-page: #121619;
+      --bg-pattern: linear-gradient(135deg, rgba(56, 189, 248, 0.03) 25%, transparent 25%), linear-gradient(225deg, rgba(239, 68, 68, 0.03) 25%, transparent 25%);
+      --bg-pattern-size: 32px 32px;
+      --bg-card: #1b2126;
+      --bg-card-alt: #242c33;
+      --bg-input: #14191d;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #334155;
+      --border-width: 1px;
+      --radius-card: 6px;
+      --radius-btn: 4px;
+      --radius-input: 4px;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --accent-primary: #38bdf8;
+      --accent-secondary: #ef4444;
+      --color-income: #34d399;
+      --color-expense: #ef4444;
+      --color-savings: #38bdf8;
+      --color-net: #e2e8f0;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="kakashi"] .theme-card {
+      border-top: 3px solid #38bdf8;
+    }
+    [data-theme="kakashi"] .kpi-card:nth-child(2) {
+      border-top-color: #ef4444;
+    }
+
+    /* ---------------- THEME 9: HARRY POTTER (Hogwarts / Gringotts Ledger) ---------------- */
+    [data-theme="harrypotter"] {
+      --bg-page: #130e0a;
+      --bg-pattern: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+      --bg-pattern-size: 26px 26px;
+      --bg-card: #1d1510;
+      --bg-card-alt: #291e17;
+      --bg-input: #150f0b;
+      --text-primary: #f5ebd6;
+      --text-secondary: #d6c3a5;
+      --text-muted: #8c785d;
+      --border-color: #b48a3e;
+      --border-width: 1px;
+      --border-style: double;
+      --radius-card: 10px;
+      --radius-btn: 6px;
+      --radius-input: 6px;
+      --shadow-card: inset 0 0 0 3px rgba(180, 138, 62, 0.14), 0 12px 28px rgba(0, 0, 0, 0.7);
+      --accent-primary: #d4af37;
+      --accent-secondary: #991b1b;
+      --color-income: #eab308;
+      --color-expense: #dc2626;
+      --color-savings: #38bdf8;
+      --color-net: #d4af37;
+      --font-display: 'Cinzel', serif;
+      --font-body: 'Crimson Pro', serif;
+      --font-mono: 'Cinzel', serif;
+      --letter-spacing-display: 0.04em;
+    }
+
+    [data-theme="harrypotter"] .theme-card {
+      outline: 1px solid rgba(212, 175, 55, 0.25);
+      outline-offset: -5px;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL COMPONENT STYLES USING THEME TOKENS
+       ========================================================================== */
+    body {
+      background-color: var(--bg-page);
+      background-image: var(--bg-pattern);
+      background-size: var(--bg-pattern-size);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      text-transform: var(--header-transform);
+      letter-spacing: var(--letter-spacing-display);
+    }
+
+    .font-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: var(--border-width) var(--border-style) var(--border-color);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .theme-card-alt {
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-btn);
+    }
+
+    .theme-input {
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-input);
+      font-family: var(--font-body);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 22%, transparent);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-display);
+      font-weight: 700;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    [data-theme="batman"] .theme-btn-primary,
+    [data-theme="futuristik"] .theme-btn-primary,
+    [data-theme="harrypotter"] .theme-btn-primary {
+      color: #090b10;
+    }
+    .theme-btn-primary:hover {
+      filter: brightness(1.08);
+    }
+    .theme-btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .theme-btn-secondary {
+      background-color: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-btn);
+      transition: background-color 0.15s ease;
+    }
+    .theme-btn-secondary:hover {
+      border-color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       3. THEME DECORATIONS, SILHOUETTES, WATERMARKS & ANIMATIONS
+       ========================================================================== */
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .anim-spin-slow {
+      animation: spin-slow 28s linear infinite;
+      transform-origin: center;
+    }
+
+    .anim-float {
+      animation: float-gentle 5s ease-in-out infinite;
+    }
+
+    /* Ambient Hero Spotlights */
+    [data-theme="batman"] #hero-wrapper {
+      background: radial-gradient(circle at 86% 35%, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0.05) 32%, transparent 65%);
+    }
+    [data-theme="kakashi"] #hero-wrapper {
+      background: radial-gradient(circle at 88% 35%, rgba(239, 68, 68, 0.14) 0%, rgba(56, 189, 248, 0.06) 35%, transparent 68%);
+    }
+    [data-theme="naruto"] #hero-wrapper {
+      background: radial-gradient(circle at 86% 35%, rgba(249, 115, 22, 0.15) 0%, transparent 62%);
+    }
+    [data-theme="harrypotter"] #hero-wrapper {
+      background: radial-gradient(circle at 86% 35%, rgba(212, 175, 55, 0.15) 0%, transparent 62%);
+    }
+
+    /* KPI & Card Corner Watermark Containers */
+    .kpi-card, .decorated-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="cats"] .kpi-card {
+      overflow: visible !important;
+    }
+    [data-theme="cats"] .kpi-watermark-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      pointer-events: none;
+    }
+
+    .card-watermark {
+      position: absolute;
+      right: -4px;
+      bottom: -6px;
+      width: 86px;
+      height: 86px;
+      opacity: 0.11;
+      pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      z-index: 0;
+    }
+
+    .kpi-card:hover .card-watermark,
+    .decorated-card:hover .card-watermark {
+      transform: scale(1.08) rotate(-4deg);
+      opacity: 0.18;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-page);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-16">
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ========================================================================
+       TOP NAVIGATION & THEME / PERIOD CONTROLS
+       ======================================================================== -->
+  <header id="hero-wrapper" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 overflow-hidden">
+    <!-- Hero Backdrop Theme Silhouette & Floating Accents -->
+    <div id="hero-backdrop-art" aria-hidden="true" class="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"></div>
+
+    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Dynamic Brand Emblem & Tagline -->
+      <div class="flex items-center gap-3.5">
+        <div id="brand-emblem" class="w-12 h-12 flex items-center justify-center shrink-0 theme-card" style="border-radius: var(--radius-btn);"></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 id="brand-title" class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">dompetku.</h1>
+            <span id="sync-status-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full theme-card-alt" style="color: var(--text-secondary);">
+              Local Mode
+            </span>
+          </div>
+          <p id="brand-subtitle" class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+            Ruang kecil untuk keuangan yang lebih teratur
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Theme Switcher + Google Sheets Settings -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="relative flex-1 sm:flex-initial min-w-[205px]">
+          <label for="theme-selector" class="sr-only">Pilih Tema</label>
+          <select id="theme-selector" class="theme-input w-full px-3.5 py-2.5 text-sm font-semibold cursor-pointer pr-8">
+            <option value="default">✨ Default — Clean Modern</option>
+            <option value="dark">🌙 Dark — Midnight Minimal</option>
+            <option value="batman">🦇 Batman — WayneTech HUD</option>
+            <option value="futuristik">🛸 Futuristik — Orbital OS</option>
+            <option value="cute">🍓 Cute — Pastel Bento</option>
+            <option value="cats">🐱 Cats — Neko Cafe</option>
+            <option value="naruto">🍥 Naruto — Konoha Scroll</option>
+            <option value="kakashi">⚡ Kakashi — ANBU Stealth</option>
+            <option value="harrypotter">🪄 Harry Potter — Gringotts</option>
+          </select>
+        </div>
+
+        <button id="open-settings-btn" type="button" class="theme-btn-secondary px-4 py-2.5 text-sm font-semibold flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Sheets & Data</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         HERO BANNER + PERIOD FILTER (BULANAN / TAHUNAN)
+         ====================================================================== -->
+    <div class="relative z-10 mt-7 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-5" style="border-color: var(--border-color);">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span id="hero-eyebrow-icon" class="inline-flex items-center justify-center w-5 h-5"></span>
+          <p id="hero-eyebrow" class="font-display text-xs font-bold tracking-widest uppercase" style="color: var(--accent-primary);">
+            PERSONAL FINANCE OVERVIEW
+          </p>
+        </div>
+        <h2 id="hero-headline" class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold">
+          Keuanganmu, lebih terkendali.
+        </h2>
+        <p id="hero-period-caption" class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+          Ringkasan Bulanan
+        </p>
+      </div>
+
+      <!-- Period Mode & Picker Controls -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <select id="period-mode" aria-label="Mode Periode" class="theme-input px-3.5 py-2 text-sm font-semibold cursor-pointer">
+          <option value="monthly">Per Bulan</option>
+          <option value="yearly">Per Tahun</option>
+        </select>
+
+        <input id="period-month" type="month" aria-label="Pilih Bulan" class="theme-input px-3.5 py-2 text-sm font-num font-semibold cursor-pointer" />
+
+        <select id="period-year" aria-label="Pilih Tahun" class="theme-input px-3.5 py-2 text-sm font-num font-semibold cursor-pointer hidden">
+          <!-- Populated dynamically -->
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+    <!-- ======================================================================
+         SECTION 1: VISUALISASI & RINGKASAN KPI (JUDUL -> VISUALISASI)
+         ====================================================================== -->
+    <section aria-label="Ringkasan dan Visualisasi Keuangan" class="space-y-6">
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- KPI 1: Pemasukan -->
+        <div class="theme-card kpi-card p-5">
+          <div class="kpi-watermark-clip">
+            <div id="watermark-kpi-0" class="card-watermark"></div>
+          </div>
+          <div class="relative z-10 flex items-center justify-between mb-3">
+            <span id="label-kpi-income" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Total Pemasukan</span>
+            <span id="badge-kpi-0" class="w-8 h-8 flex items-center justify-center theme-card-alt text-sm font-bold" style="color: var(--color-income);">↙</span>
+          </div>
+          <div id="kpi-income" class="relative z-10 font-num text-2xl sm:text-3xl font-extrabold" style="color: var(--color-income);">Rp 0</div>
+          <p id="sub-kpi-income" class="relative z-10 text-xs mt-2" style="color: var(--text-muted);">Gaji pokok, uang makan, tukin & bonus</p>
+        </div>
+
+        <!-- KPI 2: Pengeluaran -->
+        <div class="theme-card kpi-card p-5">
+          <div class="kpi-watermark-clip">
+            <div id="watermark-kpi-1" class="card-watermark"></div>
+          </div>
+          <div class="relative z-10 flex items-center justify-between mb-3">
+            <span id="label-kpi-expense" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Total Pengeluaran</span>
+            <span id="badge-kpi-1" class="w-8 h-8 flex items-center justify-center theme-card-alt text-sm font-bold" style="color: var(--color-expense);">↗</span>
+          </div>
+          <div id="kpi-expense" class="relative z-10 font-num text-2xl sm:text-3xl font-extrabold" style="color: var(--color-expense);">Rp 0</div>
+          <p id="sub-kpi-expense" class="relative z-10 text-xs mt-2" style="color: var(--text-muted);">Akumulasi belanja rutin & sporadik</p>
+        </div>
+
+        <!-- KPI 3: Tabungan (Terpisah agar progres nabung bulanan terlihat) -->
+        <div class="theme-card kpi-card p-5">
+          <div class="kpi-watermark-clip">
+            <div id="watermark-kpi-2" class="card-watermark"></div>
+          </div>
+          <div class="relative z-10 flex items-center justify-between mb-3">
+            <span id="label-kpi-savings" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Tabungan</span>
+            <span id="badge-kpi-2" class="w-8 h-8 flex items-center justify-center theme-card-alt text-sm font-bold" style="color: var(--color-savings);">★</span>
+          </div>
+          <div id="kpi-savings" class="relative z-10 font-num text-2xl sm:text-3xl font-extrabold" style="color: var(--color-savings);">Rp 0</div>
+          <p id="sub-kpi-savings" class="relative z-10 text-xs mt-2" style="color: var(--text-muted);">Setoran tabungan & dana masa depan</p>
+        </div>
+
+        <!-- KPI 4: Sisa Arus Kas -->
+        <div class="theme-card kpi-card p-5">
+          <div class="kpi-watermark-clip">
+            <div id="watermark-kpi-3" class="card-watermark"></div>
+          </div>
+          <div class="relative z-10 flex items-center justify-between mb-3">
+            <span id="label-kpi-net" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Sisa Arus Kas</span>
+            <span id="badge-kpi-3" class="w-8 h-8 flex items-center justify-center theme-card-alt text-sm font-bold" style="color: var(--color-net);">◈</span>
+          </div>
+          <div id="kpi-net" class="relative z-10 font-num text-2xl sm:text-3xl font-extrabold" style="color: var(--color-net);">Rp 0</div>
+          <p id="sub-kpi-net" class="relative z-10 text-xs mt-2" style="color: var(--text-muted);">Pemasukan dikurangi pengeluaran & tabungan</p>
+        </div>
+      </div>
+
+      <!-- Charts Row: Doughnut Composition + 6-Month Cashflow Bar Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Expense Composition Doughnut -->
+        <div class="theme-card decorated-card p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
+          <div id="watermark-chart-donut" class="card-watermark" style="width: 115px; height: 115px; opacity: 0.08;"></div>
+          <div class="relative z-10 flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 id="chart-donut-title" class="font-display text-lg font-bold">Komposisi Pengeluaran</h3>
+              <p id="chart-donut-sub" class="text-xs" style="color: var(--text-secondary);">Ke mana uangmu pergi pada periode ini?</p>
+            </div>
+            <span id="donut-badge" class="text-[11px] font-semibold px-2.5 py-1 theme-card-alt" style="color: var(--text-secondary);">Kategori</span>
+          </div>
+
+          <div class="relative z-10 h-64 w-full flex items-center justify-center">
+            <canvas id="expenseDoughnutChart"></canvas>
+            <div id="donut-empty-state" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+              <div id="donut-empty-svg" class="w-16 h-16 mb-2 opacity-85"></div>
+              <p id="donut-empty-text" class="text-xs font-medium" style="color: var(--text-muted);">Belum ada data pengeluaran di periode ini</p>
+            </div>
+          </div>
+
+          <!-- Rutin vs Sporadik Breakdown Bar -->
+          <div class="relative z-10 mt-5 pt-4 border-t" style="border-color: var(--border-color);">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span id="label-rutin" style="color: var(--accent-primary);">Rutin: Rp 0 (0%)</span>
+              <span id="label-sporadik" style="color: var(--color-expense);">Sporadik: Rp 0 (0%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full overflow-hidden flex" style="background-color: var(--bg-card-alt);">
+              <div id="bar-rutin" class="h-full transition-all duration-500" style="width: 50%; background-color: var(--accent-primary);"></div>
+              <div id="bar-sporadik" class="h-full transition-all duration-500" style="width: 50%; background-color: var(--color-expense);"></div>
+            </div>
+            <p class="text-[11px] mt-1.5" style="color: var(--text-muted);">
+              Perbandingan pengeluaran rutin (kebutuhan tetap) vs sporadik (insidental/mendadak)
+            </p>
+          </div>
+        </div>
+
+        <!-- Cashflow Trend Bar Chart -->
+        <div class="theme-card decorated-card p-5 sm:p-6 lg:col-span-7 flex flex-col justify-between">
+          <div id="watermark-chart-bar" class="card-watermark" style="width: 125px; height: 125px; opacity: 0.08;"></div>
+          <div class="relative z-10 flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 id="chart-bar-title" class="font-display text-lg font-bold">Arus Keuangan</h3>
+              <p id="chart-bar-sub" class="text-xs" style="color: var(--text-secondary);">Perbandingan pemasukan, pengeluaran, dan tabungan</p>
+            </div>
+            <span id="bar-period-badge" class="text-[11px] font-semibold px-2.5 py-1 theme-card-alt" style="color: var(--text-secondary);">6 Bulan Terakhir</span>
+          </div>
+
+          <div class="relative z-10 h-72 sm:h-80 w-full">
+            <canvas id="cashflowBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEMED SECTION DIVIDER 1 (VISUALIZATION -> INPUT) -->
+    <div id="section-divider-1" aria-hidden="true" class="flex items-center justify-center gap-4 py-1 select-none"></div>
+
+    <!-- ======================================================================
+         SECTION 2: FORM INPUT TRANSAKSI (VISUALISASI -> INPUT)
+         ====================================================================== -->
+    <section id="input-section" aria-label="Form Input Transaksi" class="theme-card decorated-card p-5 sm:p-7">
+      <div id="watermark-input-card" class="card-watermark" style="width: 135px; height: 135px; opacity: 0.085;"></div>
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b" style="border-color: var(--border-color);">
+        <div class="flex items-center gap-3">
+          <div id="form-title-ornament" class="w-9 h-9 hidden sm:flex items-center justify-center theme-card-alt shrink-0"></div>
+          <div>
+            <h3 id="form-section-title" class="font-display text-xl font-extrabold">Catat Transaksi Baru</h3>
+            <p id="form-section-sub" class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+              Tanggal & waktu otomatis terisi, siap disimpan ke perangkat & Google Sheets
+            </p>
+          </div>
+        </div>
+
+        <!-- Transaction Type Switcher Pills -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 theme-card-alt w-full sm:w-auto">
+          <button type="button" data-tx-type="expense" class="tx-type-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-md transition cursor-pointer">
+            Pengeluaran
+          </button>
+          <button type="button" data-tx-type="income" class="tx-type-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-md transition cursor-pointer">
+            Pemasukan
+          </button>
+          <button type="button" data-tx-type="savings" class="tx-type-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-md transition cursor-pointer">
+            Tabungan
+          </button>
+        </div>
+      </div>
+
+      <form id="transaction-form" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+        <!-- Date & Time (Auto-filled) -->
+        <div class="lg:col-span-3">
+          <label for="tx-datetime" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">
+            Tanggal & Waktu
+          </label>
+          <div class="flex gap-1.5">
+            <input id="tx-datetime" type="datetime-local" required class="theme-input w-full px-3 py-2.5 text-sm font-num" />
+            <button type="button" id="refresh-time-btn" title="Set waktu sekarang" class="theme-btn-secondary px-2.5 text-xs font-bold cursor-pointer">
+              Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Amount (Nominal) -->
+        <div class="lg:col-span-3">
+          <label for="tx-amount" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">
+            Nominal (Rp)
+          </label>
+          <input id="tx-amount" type="number" min="1" step="any" placeholder="Contoh: 45000" required class="theme-input w-full px-3.5 py-2.5 text-sm font-bold font-num" />
+        </div>
+
+        <!-- Category (Dynamic based on Type) -->
+        <div class="lg:col-span-3">
+          <label for="tx-category" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">
+            Kategori
+          </label>
+          <select id="tx-category" required class="theme-input w-full px-3.5 py-2.5 text-sm font-semibold cursor-pointer"></select>
+        </div>
+
+        <!-- Payment Method (Jenis Transaksi) -->
+        <div class="lg:col-span-3">
+          <label for="tx-method" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">
+            Jenis Transaksi / Metode
+          </label>
+          <select id="tx-method" required class="theme-input w-full px-3.5 py-2.5 text-sm font-semibold cursor-pointer">
+            <option value="QRIS">QRIS</option>
+            <option value="Tunai">Tunai (Cash)</option>
+            <option value="ShopeePay">ShopeePay</option>
+            <option value="GoPay">GoPay</option>
+            <option value="OVO">OVO</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="Debit / Kartu">Debit / Kartu Kredit</option>
+            <option value="Auto-Debet">Auto-Debet</option>
+          </select>
+        </div>
+
+        <!-- Expense Nature (Rutin vs Sporadik - visible when Pengeluaran is active) -->
+        <div id="nature-wrapper" class="lg:col-span-4">
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">
+            Sifat Pengeluaran
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="tx-nature" value="Rutin" class="peer sr-only" checked />
+              <div class="theme-input text-center py-2.5 px-3 text-xs sm:text-sm font-bold peer-checked:border-2">
+                🔄 Rutin
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="tx-nature" value="Sporadik" class="peer sr-only" />
+              <div class="theme-input text-center py-2.5 px-3 text-xs sm:text-sm font-bold peer-checked:border-2">
+                ⚡ Sporadik
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Optional Notes -->
+        <div id="notes-wrapper" class="lg:col-span-5">
+          <label for="tx-note" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">
+            Catatan (Opsional)
+          </label>
+          <input id="tx-note" type="text" placeholder="Contoh: Makan siang nasi padang, atau kontrol gigi..." class="theme-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <!-- Submit Button -->
+        <div class="lg:col-span-3 flex items-end">
+          <button type="submit" id="submit-tx-btn" class="theme-btn-primary w-full py-2.5 px-5 text-sm sm:text-base tracking-wide cursor-pointer shadow-sm">
+            + Simpan Transaksi
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- THEMED SECTION DIVIDER 2 (INPUT -> ACTIVITY) -->
+    <div id="section-divider-2" aria-hidden="true" class="flex items-center justify-center gap-4 py-1 select-none"></div>
+
+    <!-- ======================================================================
+         SECTION 3: TABEL AKTIVITAS SEMINGGU TERAKHIR & FILTER PERIODE TANGGAL
+         (INPUT -> AKTIVITAS)
+         ====================================================================== -->
+    <section aria-label="Tabel Aktivitas Transaksi" class="theme-card decorated-card p-5 sm:p-7">
+      <div id="watermark-activity-card" class="card-watermark" style="width: 135px; height: 135px; opacity: 0.08;"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b" style="border-color: var(--border-color);">
+        <div class="flex items-center gap-3">
+          <div id="activity-title-ornament" class="w-9 h-9 hidden sm:flex items-center justify-center theme-card-alt shrink-0"></div>
+          <div>
+            <h3 id="activity-section-title" class="font-display text-xl font-extrabold">Aktivitas Seminggu Terakhir</h3>
+            <p id="activity-section-sub" class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+              Menampilkan riwayat pencatatan terbaru — pilih rentang tanggal untuk melihat histori lengkap
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Range Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-range="7d" class="range-pill-btn px-3 py-1.5 text-xs font-bold cursor-pointer theme-btn-primary">
+            7 Hari Terakhir
+          </button>
+          <button type="button" data-range="period" class="range-pill-btn px-3 py-1.5 text-xs font-bold cursor-pointer theme-btn-secondary">
+            Sesuai Filter Atas
+          </button>
+          <button type="button" data-range="all" class="range-pill-btn px-3 py-1.5 text-xs font-bold cursor-pointer theme-btn-secondary">
+            Semua Histori
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Date Range & Search Filter Bar -->
+      <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 mb-5">
+        <div class="lg:col-span-3">
+          <label for="filter-start-date" class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">Dari Tanggal</label>
+          <input id="filter-start-date" type="date" class="theme-input w-full px-3 py-2 text-xs sm:text-sm font-num" />
+        </div>
+        <div class="lg:col-span-3">
+          <label for="filter-end-date" class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">Sampai Tanggal</label>
+          <input id="filter-end-date" type="date" class="theme-input w-full px-3 py-2 text-xs sm:text-sm font-num" />
+        </div>
+        <div class="lg:col-span-3">
+          <label for="filter-type" class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">Filter Tipe</label>
+          <select id="filter-type" class="theme-input w-full px-3 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
+            <option value="all">Semua Tipe</option>
+            <option value="expense">Pengeluaran Saja</option>
+            <option value="income">Pemasukan Saja</option>
+            <option value="savings">Tabungan Saja</option>
+          </select>
+        </div>
+        <div class="lg:col-span-3">
+          <label for="filter-search" class="block text-[11px] font-bold uppercase mb-1" style="color: var(--text-muted);">Cari Catatan / Kategori</label>
+          <input id="filter-search" type="text" placeholder="Ketik kata kunci..." class="theme-input w-full px-3 py-2 text-xs sm:text-sm" />
+        </div>
+      </div>
+
+      <!-- Responsive Table -->
+      <div class="relative z-10 overflow-x-auto rounded-lg border" style="border-color: var(--border-color);">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="text-[11px] font-bold uppercase tracking-wider border-b" style="background-color: var(--bg-card-alt); border-color: var(--border-color); color: var(--text-secondary);">
+              <th class="py-3.5 px-4">Tanggal & Waktu</th>
+              <th class="py-3.5 px-4">Tipe</th>
+              <th class="py-3.5 px-4">Kategori</th>
+              <th class="py-3.5 px-4">Sifat</th>
+              <th class="py-3.5 px-4">Metode</th>
+              <th class="py-3.5 px-4">Catatan</th>
+              <th class="py-3.5 px-4 text-right">Nominal</th>
+              <th class="py-3.5 px-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="activity-table-body" class="divide-y text-xs sm:text-sm" style="border-color: var(--border-color);"></tbody>
+        </table>
+      </div>
+
+      <div id="table-footer-summary" class="relative z-10 mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs" style="color: var(--text-secondary);">
+        <span id="table-count-text">Menampilkan 0 transaksi</span>
+        <span id="table-filtered-total" class="font-num font-bold">Total tampil: Rp 0</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Thematic Footer Silhouette -->
+  <footer id="theme-footer-art" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 flex flex-col items-center justify-center text-center gap-2 opacity-70"></footer>
+
+  <!-- ========================================================================
+       MODAL: PENGATURAN GOOGLE SHEETS SYNC & DATA MANAGEMENT
+       ======================================================================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+    <div class="theme-card w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b" style="border-color: var(--border-color);">
+        <div>
+          <h3 class="font-display text-xl font-extrabold">Integrasi Google Sheets & Data</h3>
+          <p class="text-xs" style="color: var(--text-secondary);">Deploy di GitHub Pages & sinkronkan otomatis ke Google Spreadsheet</p>
+        </div>
+        <button id="close-settings-btn" type="button" class="theme-btn-secondary w-9 h-9 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-6 text-sm">
+        <!-- Webhook URL Input -->
+        <div>
+          <label for="sheets-webhook-url" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">
+            Google Apps Script Web App URL (Webhook)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="sheets-webhook-url" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="theme-input flex-1 px-3.5 py-2.5 text-xs font-num" />
+            <button id="save-webhook-btn" type="button" class="theme-btn-primary px-4 py-2.5 text-xs font-bold cursor-pointer whitespace-nowrap">
+              Simpan URL
+            </button>
+          </div>
+          <p class="text-xs mt-1.5" style="color: var(--text-muted);">
+            Setiap kali kamu menekan <strong>Simpan Transaksi</strong>, data tersimpan instan di browser (offline-ready) dan otomatis dikirim ke Google Sheets.
+          </p>
+        </div>
+
+        <!-- Manual Sync Buttons -->
+        <div class="flex flex-wrap gap-2.5">
+          <button id="pull-sheets-btn" type="button" class="theme-btn-secondary px-4 py-2 text-xs font-bold cursor-pointer">
+            ⬇ Tarik Data dari Sheets (GET)
+          </button>
+          <button id="push-all-sheets-btn" type="button" class="theme-btn-secondary px-4 py-2 text-xs font-bold cursor-pointer">
+            ⬆ Kirim Semua Data Lokal ke Sheets
+          </button>
+          <button id="export-csv-btn" type="button" class="theme-btn-secondary px-4 py-2 text-xs font-bold cursor-pointer">
+            📄 Export CSV
+          </button>
+          <button id="seed-demo-btn" type="button" class="theme-btn-secondary px-4 py-2 text-xs font-bold cursor-pointer">
+            🎲 Isi Contoh Data Realistis
+          </button>
+          <button id="clear-data-btn" type="button" class="theme-btn-secondary px-4 py-2 text-xs font-bold cursor-pointer" style="color: var(--color-expense);">
+            🗑️ Reset Data Lokal
+          </button>
+        </div>
+
+        <!-- Ready-to-copy Google Apps Script Bridge Code -->
+        <div class="p-4 theme-card-alt">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+              Kode Google Apps Script (Copy ke Extensions → Apps Script di Spreadsheet)
+            </span>
+            <button id="copy-gas-btn" type="button" class="theme-btn-primary px-3 py-1 text-[11px] font-bold cursor-pointer">
+              Copy Kode
+            </button>
+          </div>
+          <pre id="gas-code-block" class="text-[11px] font-num overflow-x-auto p-3 rounded border leading-relaxed" style="background-color: var(--bg-input); border-color: var(--border-color); color: var(--text-secondary);">function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["ID", "TanggalWaktu", "Tipe", "Kategori", "Sifat", "Metode", "Nominal", "Catatan"]);
+  }
+  const data = JSON.parse(e.postData.contents);
+  const rows = Array.isArray(data) ? data : [data];
+  rows.forEach(item => {
+    sheet.appendRow([
+      item.id, item.datetime, item.type, item.category,
+      item.nature || "-", item.method, item.amount, item.note || ""
+    ]);
+  });
+  return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const values = sheet.getDataRange().getValues();
+  const headers = values.shift();
+  const result = values.map(r => ({
+    id: r[0], datetime: r[1], type: r[2], category: r[3],
+    nature: r[4], method: r[5], amount: Number(r[6]), note: r[7]
+  }));
+  return ContentService.createTextOutput(JSON.stringify(result))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          <p class="text-[11px] mt-2" style="color: var(--text-muted);">
+            Langkah deploy: Buat Google Sheet baru → <strong>Extensions &gt; Apps Script</strong> → Paste kode di atas → klik <strong>Deploy &gt; New deployment &gt; Web app</strong> → Execute as: <em>Me</em>, Who has access: <em>Anyone</em> → Copy URL Web App ke kolom di atas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & MULTI-THEME PERSONALITY ENGINE
+       ======================================================================== -->
+  <script>
+    // ------------------------------------------------------------------------
+    // 0. BESPOKE SVG MOTIFS & SILHOUETTE LIBRARY FOR ALL 9 THEMES
+    // ------------------------------------------------------------------------
+    const SVG_MOTIFS = {
+      // --- BATMAN MOTIFS ---
+      batLogo: '<svg viewBox="0 0 64 36" fill="currentColor" class="w-full h-full"><path d="M32 5L29.2 11.5L24.5 8.5C22.2 14.8 14 15.8 3 11.5C7.5 18.8 12.8 21.8 18.2 21.8C17.2 25 20.2 28 24.2 26L32 32.5L39.8 26C43.8 28 46.8 25 45.8 21.8C51.2 21.8 56.5 18.8 61 11.5C50 15.8 41.8 14.8 39.5 8.5L34.8 11.5L32 5Z"/></svg>',
+      batFlying: '<svg viewBox="0 0 48 24" fill="currentColor" class="w-full h-full"><path d="M24 6L22 10L19 8C17 12 10 12 2 8C5 13 9 15 13 15C12 17 14 19 17 18L24 22L31 18C34 19 36 17 35 15C39 15 43 13 46 8C38 12 31 12 29 8L26 10L24 6Z"/></svg>',
+      batSignal: '<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="23" fill="currentColor" fill-opacity="0.15"/><path d="M32 17L30 21.5L26.5 19.5C25 23.8 19.5 24.5 12 21.5C15 26.5 18.8 28.5 22.5 28.5C21.8 30.8 23.8 32.8 26.5 31.5L32 36L37.5 31.5C40.2 32.8 42.2 30.8 41.5 28.5C45.2 28.5 49 26.5 52 21.5C44.5 24.5 39 23.8 37.5 19.5L34 21.5L32 17Z" fill="currentColor"/></svg>',
+      batCowl: '<svg viewBox="0 0 64 64" fill="currentColor" class="w-full h-full"><path d="M18 8L21 22H43L46 8L49 26V42L32 56L15 42V26L18 8ZM22 33L29 36L22 38V33ZM42 33V38L35 36L42 33Z"/></svg>',
+
+      // --- NARUTO MOTIFS ---
+      narutomaki: '<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><path d="M32 6C36 6 39 9 43 10C47 11 51 9 54 12C57 15 55 19 56 23C57 27 60 30 60 34C60 38 57 41 56 45C55 49 57 53 54 56C51 59 47 57 43 58C39 59 36 62 32 62C28 62 25 59 21 58C17 57 13 59 10 56C7 53 9 49 8 45C7 41 4 38 4 34C4 30 7 27 8 23C9 19 7 15 10 12C13 9 17 11 21 10C25 9 28 6 32 6Z" fill="#fff7ed" stroke="currentColor" stroke-width="2.5"/><path d="M32 34C32 31.5 34 29.5 36.5 29.5C40 29.5 43 32.5 43 36C43 41 39 45 34 45C27.5 45 22 39.5 22 33C22 25 28.5 18.5 36.5 18.5C46 18.5 53.5 26 53.5 35.5" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/></svg>',
+      konohaLeaf: '<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><path d="M32 32C32 28.5 34.8 25.8 38.2 25.8C43 25.8 46.8 29.6 46.8 34.4C46.8 41 41.4 46.4 34.8 46.4C26 46.4 18.8 39.2 18.8 30.4C18.8 19.4 27.8 10.4 38.8 10.4C47 10.4 53 15 56 21L60 15M19 32L9 37L15 26" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      kunai: '<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><path d="M52 12L34 18L22 30L34 42L46 30L52 12Z" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.15"/><line x1="28" y1="36" x2="16" y2="48" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="12" cy="52" r="5" stroke="currentColor" stroke-width="3"/></svg>',
+      shuriken: '<svg viewBox="0 0 64 64" fill="currentColor" class="w-full h-full"><path d="M32 4L38 26L60 32L38 38L32 60L26 38L4 32L26 26L32 4ZM32 26A6 6 0 1 0 32 38A6 6 0 1 0 32 26Z"/></svg>',
+
+      // --- KAKASHI MOTIFS ---
+      sharingan: '<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><circle cx="32" cy="32" r="27" fill="#dc2626" fill-opacity="0.22" stroke="#ef4444" stroke-width="3"/><circle cx="32" cy="32" r="16" stroke="#ef4444" stroke-width="2"/><circle cx="32" cy="32" r="6" fill="#ef4444"/><circle cx="32" cy="16" r="3.5" fill="#ef4444"/><path d="M32 12.5C35 12.5 37 15 35.5 17.5" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="40" r="3.5" fill="#ef4444"/><path d="M15 41.5C13.5 39 15 36 18 36.5" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/><circle cx="46" cy="40" r="3.5" fill="#ef4444"/><path d="M49 41.5C50.5 39 49 36 46 36.5" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg>',
+      kakashiMask: '<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><path d="M16 24C16 14 23 8 32 8C41 8 48 14 48 24V42C48 50 40 56 32 56C24 56 16 50 16 42V24Z" stroke="currentColor" stroke-width="2.5"/><path d="M15 21L49 27L48 33L16 27Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2"/><path d="M16 34H48V43C48 50 40 56 32 56C24 56 16 50 16 43V34Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/><circle cx="39" cy="30" r="2.2" fill="#ef4444"/><line x1="39" y1="24" x2="39" y2="35" stroke="#ef4444" stroke-width="1.5"/></svg>',
+      chidoriBolt: '<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><path d="M36 4L14 34H30L26 60L50 28H34L36 4Z" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/></svg>',
+
+      // --- HARRY POTTER MOTIFS ---
+      deathlyHallows: '<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><polygon points="32,7 57,53 7,53" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="37.5" r="14.5" stroke="currentColor" stroke-width="2.8"/><line x1="32" y1="7" x2="32" y2="53" stroke="currentColor" stroke-width="2.8"/></svg>',
+      goldenSnitch: '<svg viewBox="0 0 80 48" fill="none" class="w-full h-full"><circle cx="40" cy="28" r="9" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.5"/><path d="M34 25C37 22 43 22 46 25M34 31C37 34 43 34 46 31" stroke="currentColor" stroke-width="1.5"/><path d="M31 24C21 12 9 10 4 15C10 19 18 21 29 27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M49 24C59 12 71 10 76 15C70 19 62 21 51 27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      hpGlassesBolt: '<svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><path d="M34 6L27 17H33L29 26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="40" r="11" stroke="currentColor" stroke-width="2.8"/><circle cx="44" cy="40" r="11" stroke="currentColor" stroke-width="2.8"/><path d="M31 40H33" stroke="currentColor" stroke-width="2.8"/></svg>',
+
+      // --- CATS MOTIFS ---
+      catSilhouette: '<svg viewBox="0 0 64 64" fill="currentColor" class="w-full h-full"><path d="M16 22L19 9L27 16H37L45 9L48 22C51 25 52 29 52 34C52 45 43 54 32 54C21 54 12 45 12 34C12 29 13 25 16 22Z"/></svg>',
+      pawPrint: '<svg viewBox="0 0 64 64" fill="currentColor" class="w-full h-full"><ellipse cx="32" cy="41" rx="12" ry="10"/><circle cx="17" cy="27" r="5"/><circle cx="27" cy="20" r="5"/><circle cx="37" cy="20" r="5"/><circle cx="47" cy="27" r="5"/></svg>',
+      fishBone: '<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="3" class="w-full h-full"><path d="M12 20L22 11V29L12 20Z" fill="currentColor"/><line x1="22" y1="20" x2="50" y2="20" stroke-linecap="round"/><line x1="30" y1="12" x2="30" y2="28" stroke-linecap="round"/><line x1="38" y1="13" x2="38" y2="27" stroke-linecap="round"/><path d="M50 20L58 13V27L50 20Z" fill="currentColor"/></svg>',
+
+      // --- CUTE MOTIFS ---
+      kawaiiBow: '<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.8" class="w-full h-full"><path d="M28 22L10 10C6 16 6 28 10 34L28 22Z" fill="currentColor" fill-opacity="0.2"/><path d="M36 22L54 10C58 16 58 28 54 34L36 22Z" fill="currentColor" fill-opacity="0.2"/><rect x="27" y="17" width="10" height="10" rx="4" fill="currentColor"/></svg>',
+      kawaiiSparkle: '<svg viewBox="0 0 64 64" fill="currentColor" class="w-full h-full"><path d="M32 6L37 25L56 30L37 35L32 54L27 35L8 30L27 25L32 6Z"/><circle cx="50" cy="14" r="3.5"/><circle cx="14" cy="48" r="3"/></svg>',
+      kawaiiHeart: '<svg viewBox="0 0 64 64" fill="currentColor" class="w-full h-full"><path d="M32 54C32 54 10 39 10 24C10 17 15.5 12 22 12C26.2 12 30 14.2 32 17.6C34 14.2 37.8 12 42 12C48.5 12 54 17 54 24C54 39 32 54 32 54Z"/></svg>',
+
+      // --- FUTURISTIK MOTIFS ---
+      cyberHex: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" class="w-full h-full"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18"/><polygon points="32,14 48,23 48,41 32,50 16,41 16,23" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>',
+      cyberReticle: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full"><circle cx="32" cy="32" r="24" stroke-dasharray="10 5"/><circle cx="32" cy="32" r="14"/><line x1="32" y1="2" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="62"/><line x1="2" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="62" y2="32"/></svg>',
+
+      // --- DEFAULT & DARK MOTIFS ---
+      coinStack: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" class="w-full h-full"><ellipse cx="32" cy="18" rx="18" ry="7"/><path d="M14 18V30C14 33.9 22 37 32 37C42 37 50 33.9 50 30V18"/><path d="M14 30V42C14 45.9 22 49 32 49C42 49 50 45.9 50 42V30"/></svg>',
+      ledgerSpark: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" class="w-full h-full"><rect x="14" y="10" width="36" height="44" rx="6"/><line x1="22" y1="22" x2="42" y2="22"/><line x1="22" y1="31" x2="36" y2="31"/><circle cx="40" cy="42" r="4" fill="currentColor"/></svg>'
+    };
+
+    // ------------------------------------------------------------------------
+    // 1. MULTI-THEME PERSONA CONFIGURATIONS (Logos, Micro-Copy, Decorations)
+    // ------------------------------------------------------------------------
+    const THEME_CONFIG = {
+      default: {
+        title: "dompetku.",
+        subtitle: "Ruang kecil untuk keuangan yang lebih teratur",
+        eyebrow: "PERSONAL FINANCE OVERVIEW",
+        headline: "Keuanganmu, lebih terkendali.",
+        kpiIncome: "Total Pemasukan",
+        kpiExpense: "Total Pengeluaran",
+        kpiSavings: "Tabungan",
+        kpiNet: "Sisa Arus Kas",
+        donutTitle: "Komposisi Pengeluaran",
+        donutSub: "Ke mana uangmu pergi pada periode ini?",
+        barTitle: "Arus Keuangan",
+        barSub: "Perbandingan pemasukan, pengeluaran, dan tabungan",
+        formTitle: "Catat Transaksi Baru",
+        activityTitle: "Aktivitas Seminggu Terakhir",
+        emptyText: "Belum ada pengeluaran di periode ini",
+        chartColors: ["#059669", "#0284c7", "#4f46e5", "#f59e0b", "#e11d48", "#8b5cf6", "#14b8a6", "#f97316"],
+        svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#059669"/><path d="M16 7L18.5 13.5L25 16L18.5 18.5L16 25L13.5 18.5L7 16L13.5 13.5L16 7Z" fill="white"/></svg>',
+        decorations: {
+          eyebrowIcon: SVG_MOTIFS.ledgerSpark,
+          kpiWatermarks: [SVG_MOTIFS.coinStack, SVG_MOTIFS.ledgerSpark, SVG_MOTIFS.coinStack, SVG_MOTIFS.ledgerSpark],
+          kpiBadges: ["↙", "↗", "★", "◈"],
+          cardWatermarks: [SVG_MOTIFS.coinStack, SVG_MOTIFS.ledgerSpark, SVG_MOTIFS.coinStack, SVG_MOTIFS.ledgerSpark],
+          dividerIcon: SVG_MOTIFS.ledgerSpark,
+          emptySvg: SVG_MOTIFS.coinStack,
+          heroBackdrop: '<div class="absolute right-8 top-2 w-56 h-56 opacity-[0.06]" style="color: var(--accent-primary);">' + SVG_MOTIFS.coinStack + '</div>',
+          footerTag: "dompetku. • Personal Cashflow & Spreadsheet Sync"
+        }
+      },
+      dark: {
+        title: "dompetku.",
+        subtitle: "Minimalist personal cashflow workspace",
+        eyebrow: "MIDNIGHT LEDGER OVERVIEW",
+        headline: "Keuanganmu, lebih terkendali.",
+        kpiIncome: "Total Pemasukan",
+        kpiExpense: "Total Pengeluaran",
+        kpiSavings: "Tabungan",
+        kpiNet: "Sisa Arus Kas",
+        donutTitle: "Komposisi Pengeluaran",
+        donutSub: "Distribusi pengeluaran berdasarkan kategori",
+        barTitle: "Arus Keuangan",
+        barSub: "Tren pemasukan, pengeluaran, dan tabungan",
+        formTitle: "Catat Transaksi Baru",
+        activityTitle: "Aktivitas Seminggu Terakhir",
+        emptyText: "Belum ada transaksi tercatat",
+        chartColors: ["#34d399", "#38bdf8", "#818cf8", "#fbbf24", "#fb7185", "#a78bfa", "#2dd4bf", "#fb923c"],
+        svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#34d399" stroke-width="2.5"/><path d="M16 10V22M11 16H21" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round"/></svg>',
+        decorations: {
+          eyebrowIcon: SVG_MOTIFS.ledgerSpark,
+          kpiWatermarks: [SVG_MOTIFS.coinStack, SVG_MOTIFS.ledgerSpark, SVG_MOTIFS.coinStack, SVG_MOTIFS.ledgerSpark],
+          kpiBadges: ["↙", "↗", "★", "◈"],
+          cardWatermarks: [SVG_MOTIFS.ledgerSpark, SVG_MOTIFS.coinStack, SVG_MOTIFS.ledgerSpark, SVG_MOTIFS.coinStack],
+          dividerIcon: SVG_MOTIFS.ledgerSpark,
+          emptySvg: SVG_MOTIFS.ledgerSpark,
+          heroBackdrop: '<div class="absolute right-8 top-2 w-56 h-56 opacity-[0.07]" style="color: var(--accent-primary);">' + SVG_MOTIFS.ledgerSpark + '</div>',
+          footerTag: "dompetku. • Midnight Edition"
+        }
+      },
+      batman: {
+        title: "WAYNE // LEDGER",
+        subtitle: "Batcomputer Financial Telemetry System v4.2",
+        eyebrow: "GOTHAM ASSET TELEMETRY // ACTIVE",
+        headline: "GOTHAM TREASURY CONTROL.",
+        kpiIncome: "RESOURCE INFLOW",
+        kpiExpense: "TACTICAL EXPENDITURE",
+        kpiSavings: "WAYNE VAULT RESERVE",
+        kpiNet: "NET LIQUIDITY",
+        donutTitle: "EXPENSE ALLOCATION MATRIX",
+        donutSub: "Sector breakdown of Gotham operational spend",
+        barTitle: "CASHFLOW TELEMETRY",
+        barSub: "Multi-month inflow vs tactical expenditure & vault reserve",
+        formTitle: "LOG NEW TELEMETRY ENTRY",
+        activityTitle: "RECENT SURVEILLANCE LOG (7 DAYS)",
+        emptyText: "NO EXPENSE ANOMALIES DETECTED",
+        chartColors: ["#f59e0b", "#38bdf8", "#eab308", "#ef4444", "#94a3b8", "#0284c7", "#d97706", "#64748b"],
+        svg: '<svg class="w-8 h-8" viewBox="0 0 64 36" fill="#f59e0b"><path d="M32 6L29 12L24 9C22 15 14 16 4 12C8 19 13 22 18 22C17 25 20 28 24 26L32 32L40 26C44 28 47 25 46 22C51 22 56 19 60 12C50 16 42 15 40 9L35 12L32 6Z"/></svg>',
+        decorations: {
+          eyebrowIcon: SVG_MOTIFS.batFlying,
+          kpiWatermarks: [SVG_MOTIFS.batLogo, SVG_MOTIFS.batCowl, SVG_MOTIFS.batSignal, SVG_MOTIFS.batFlying],
+          kpiBadges: [SVG_MOTIFS.batFlying, SVG_MOTIFS.batLogo, SVG_MOTIFS.batSignal, SVG_MOTIFS.batCowl],
+          cardWatermarks: [SVG_MOTIFS.batSignal, SVG_MOTIFS.batLogo, SVG_MOTIFS.batCowl, SVG_MOTIFS.batLogo],
+          dividerIcon: SVG_MOTIFS.batLogo,
+          emptySvg: SVG_MOTIFS.batSignal,
+          heroBackdrop:
+            '<div class="absolute right-4 sm:right-12 -top-2 w-64 sm:w-80 h-44 opacity-[0.12] anim-float" style="color: #f59e0b;">' + SVG_MOTIFS.batLogo + '</div>' +
+            '<div class="absolute right-64 top-6 w-12 h-6 opacity-[0.22]" style="color: #f59e0b; transform: rotate(-12deg);">' + SVG_MOTIFS.batFlying + '</div>' +
+            '<div class="absolute right-48 top-24 w-9 h-5 opacity-[0.18]" style="color: #f59e0b; transform: rotate(8deg);">' + SVG_MOTIFS.batFlying + '</div>' +
+            '<div class="hidden md:block absolute left-1/2 top-4 w-8 h-4 opacity-[0.15]" style="color: #f59e0b; transform: rotate(-6deg);">' + SVG_MOTIFS.batFlying + '</div>',
+          footerTag: "WAYNE ENTERPRISES // BATCOMPUTER FINANCIAL NODE"
+        }
+      },
+      futuristik: {
+        title: "ORBITAL // CREDITS",
+        subtitle: "Quantum Credit Matrix & Neural Expense Tracker",
+        eyebrow: "SYS.STATUS: ONLINE // SECTOR 09",
+        headline: "NEURAL CREDIT FLOW.",
+        kpiIncome: "CREDIT INFLUX",
+        kpiExpense: "ENERGY / CREDIT DRAIN",
+        kpiSavings: "CRYO-VAULT STORAGE",
+        kpiNet: "NET SYNTH-BALANCE",
+        donutTitle: "CONSUMPTION SPECTRUM",
+        donutSub: "Sub-routine resource allocation analytics",
+        barTitle: "TEMPORAL CREDIT STREAM",
+        barSub: "6-cycle influx, drain & cryo-vault telemetry",
+        formTitle: "INITIALIZE TRANSACTION PACKET",
+        activityTitle: "RECENT DATA PACKETS (7 CYCLES)",
+        emptyText: "ZERO DRAIN DETECTED IN CURRENT CYCLE",
+        chartColors: ["#00f0ff", "#ff2a85", "#a855f7", "#22d3ee", "#f43f5e", "#38bdf8", "#e879f9", "#2dd4bf"],
+        svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" stroke="#00f0ff" stroke-width="2"/><circle cx="16" cy="16" r="5" stroke="#ff2a85" stroke-width="2"/></svg>',
+        decorations: {
+          eyebrowIcon: SVG_MOTIFS.cyberHex,
+          kpiWatermarks: [SVG_MOTIFS.cyberHex, SVG_MOTIFS.cyberReticle, SVG_MOTIFS.cyberHex, SVG_MOTIFS.cyberReticle],
+          kpiBadges: [SVG_MOTIFS.cyberHex, SVG_MOTIFS.cyberReticle, SVG_MOTIFS.cyberHex, SVG_MOTIFS.cyberReticle],
+          cardWatermarks: [SVG_MOTIFS.cyberReticle, SVG_MOTIFS.cyberHex, SVG_MOTIFS.cyberReticle, SVG_MOTIFS.cyberHex],
+          dividerIcon: SVG_MOTIFS.cyberHex,
+          emptySvg: SVG_MOTIFS.cyberReticle,
+          heroBackdrop:
+            '<div class="absolute right-8 -top-4 w-56 h-56 opacity-[0.14] anim-spin-slow" style="color: #00f0ff;">' + SVG_MOTIFS.cyberReticle + '</div>' +
+            '<div class="absolute right-52 top-10 w-16 h-16 opacity-[0.18]" style="color: #ff2a85;">' + SVG_MOTIFS.cyberHex + '</div>',
+          footerTag: "ORBITAL OS // QUANTUM LEDGER MATRIX"
+        }
+      },
+      cute: {
+        title: "dompetku. 🍓",
+        subtitle: "Catatan jajan & tabungan gemas setiap hari~",
+        eyebrow: "✨ KAWAII MONEY PLANNER ✨",
+        headline: "Atur uang jadi makin happy!",
+        kpiIncome: "Uang Masuk Yay!",
+        kpiExpense: "Jajan & Belanja",
+        kpiSavings: "Celengan Impian",
+        kpiNet: "Sisa Uang Jajan",
+        donutTitle: "Jajan Apa Aja Nih?",
+        donutSub: "Persentase pengeluaran lucu bulan ini",
+        barTitle: "Grafik Keuangan Gemas",
+        barSub: "Pemasukan, pengeluaran & celengan kamu",
+        formTitle: "Tulis Catatan Baru ✍️",
+        activityTitle: "Catatan 7 Hari Terakhir 🎀",
+        emptyText: "Belum ada jajan tercatat, hemat banget!",
+        chartColors: ["#ec4899", "#a855f7", "#f43f5e", "#fb923c", "#10b981", "#38bdf8", "#f472b6", "#c084fc"],
+        svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M16 27C16 27 5 19.5 5 12C5 8.5 7.8 6 11 6C13.1 6 15 7.1 16 8.8C17 7.1 18.9 6 21 6C24.2 6 27 8.5 27 12C27 19.5 16 27 16 27Z" fill="#ec4899"/></svg>',
+        decorations: {
+          eyebrowIcon: SVG_MOTIFS.kawaiiSparkle,
+          kpiWatermarks: [SVG_MOTIFS.kawaiiSparkle, SVG_MOTIFS.kawaiiBow, SVG_MOTIFS.kawaiiHeart, SVG_MOTIFS.kawaiiSparkle],
+          kpiBadges: [SVG_MOTIFS.kawaiiSparkle, SVG_MOTIFS.kawaiiBow, SVG_MOTIFS.kawaiiHeart, SVG_MOTIFS.kawaiiSparkle],
+          cardWatermarks: [SVG_MOTIFS.kawaiiBow, SVG_MOTIFS.kawaiiHeart, SVG_MOTIFS.kawaiiSparkle, SVG_MOTIFS.kawaiiBow],
+          dividerIcon: SVG_MOTIFS.kawaiiBow,
+          emptySvg: SVG_MOTIFS.kawaiiHeart,
+          heroBackdrop:
+            '<div class="absolute right-10 top-2 w-48 h-36 opacity-[0.16] anim-float" style="color: #ec4899;">' + SVG_MOTIFS.kawaiiBow + '</div>' +
+            '<div class="absolute right-56 top-6 w-12 h-12 opacity-[0.22]" style="color: #a855f7;">' + SVG_MOTIFS.kawaiiSparkle + '</div>' +
+            '<div class="absolute right-44 top-24 w-10 h-10 opacity-[0.2]" style="color: #f43f5e;">' + SVG_MOTIFS.kawaiiHeart + '</div>',
+          footerTag: "dompetku. 🎀 Made with sparkles & good vibes"
+        }
+      },
+      cats: {
+        title: "neko.dompet 🐾",
+        subtitle: "Meow-ney journal for treats, kibble & catnip savings",
+        eyebrow: "PURR-SONAL FINANCE CAFE",
+        headline: "Keeps your paws off overspending.",
+        kpiIncome: "Tuna & Treats In",
+        kpiExpense: "Kibble & Toys Spent",
+        kpiSavings: "Catnip Jar Savings",
+        kpiNet: "Purr-fect Balance",
+        donutTitle: "Where Did The Treats Go?",
+        donutSub: "Category breakdown of your cozy spending",
+        barTitle: "Meow-thly Cashflow",
+        barSub: "Comparing treats earned, spent & saved in the jar",
+        formTitle: "Scratch a New Entry 🐾",
+        activityTitle: "Last 7 Days Paw-prints",
+        emptyText: "No treats spent yet. Good kitty!",
+        chartColors: ["#d97706", "#16a34a", "#ea580c", "#ca8a04", "#dc2626", "#9333ea", "#0284c7", "#65a30d"],
+        svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M6 12L8 5L13 9H19L24 5L26 12C27.5 14 28 16.5 28 19C28 24.5 22.6 28 16 28C9.4 28 4 24.5 4 19C4 16.5 4.5 14 6 12Z" fill="#d97706"/><circle cx="12" cy="18" r="1.8" fill="#fff"/><circle cx="20" cy="18" r="1.8" fill="#fff"/><path d="M14.5 21L16 22.5L17.5 21" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>',
+        decorations: {
+          eyebrowIcon: SVG_MOTIFS.pawPrint,
+          kpiWatermarks: [SVG_MOTIFS.fishBone, SVG_MOTIFS.pawPrint, SVG_MOTIFS.catSilhouette, SVG_MOTIFS.pawPrint],
+          kpiBadges: [SVG_MOTIFS.fishBone, SVG_MOTIFS.pawPrint, SVG_MOTIFS.catSilhouette, SVG_MOTIFS.pawPrint],
+          cardWatermarks: [SVG_MOTIFS.pawPrint, SVG_MOTIFS.catSilhouette, SVG_MOTIFS.fishBone, SVG_MOTIFS.pawPrint],
+          dividerIcon: SVG_MOTIFS.pawPrint,
+          emptySvg: SVG_MOTIFS.catSilhouette,
+          heroBackdrop:
+            '<div class="absolute right-8 top-3 w-48 h-48 opacity-[0.13] anim-float" style="color: #d97706;">' + SVG_MOTIFS.catSilhouette + '</div>' +
+            '<div class="absolute right-56 top-8 w-10 h-10 opacity-[0.18]" style="color: #b45309; transform: rotate(-18deg);">' + SVG_MOTIFS.pawPrint + '</div>' +
+            '<div class="absolute right-44 top-24 w-9 h-9 opacity-[0.16]" style="color: #d97706; transform: rotate(15deg);">' + SVG_MOTIFS.pawPrint + '</div>',
+          footerTag: "neko.dompet 🐾 Purr-sonal Treasury Journal"
+        }
+      },
+      naruto: {
+        title: "KONOHA // RYO",
+        subtitle: "Shinobi Mission Treasury & Chakra Reserve Scroll",
+        eyebrow: "HIDDEN LEAF VILLAGE LEDGER",
+        headline: "Believe It! Master Your Ryo.",
+        kpiIncome: "Mission Bounty (Ryo)",
+        kpiExpense: "Ramen & Gear Spend",
+        kpiSavings: "Gama-Chan Vault",
+        kpiNet: "Remaining Ryo",
+        donutTitle: "Mission Expense Scroll",
+        donutSub: "Breakdown of village & ramen expenditures",
+        barTitle: "Shinobi Cashflow Jutsu",
+        barSub: "6-month Ryo bounty, spending & Gama-chan savings",
+        formTitle: "Inscribe New Scroll Entry",
+        activityTitle: "7-Day Shinobi Log",
+        emptyText: "Gama-chan is full! Zero expenses logged.",
+        chartColors: ["#f97316", "#22c55e", "#38bdf8", "#ef4444", "#eab308", "#a855f7", "#fb923c", "#14b8a6"],
+        svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#f97316" stroke-width="2.5"/><path d="M16 16C16 14.3 17.3 13 19 13C21.2 13 23 14.8 23 17C23 20.3 20.3 23 17 23C12.6 23 9 19.4 9 15C9 9.5 13.5 5 19 5" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/></svg>',
+        decorations: {
+          eyebrowIcon: SVG_MOTIFS.konohaLeaf,
+          kpiWatermarks: [SVG_MOTIFS.konohaLeaf, SVG_MOTIFS.narutomaki, SVG_MOTIFS.kunai, SVG_MOTIFS.shuriken],
+          kpiBadges: [SVG_MOTIFS.konohaLeaf, SVG_MOTIFS.narutomaki, SVG_MOTIFS.kunai, SVG_MOTIFS.shuriken],
+          cardWatermarks: [SVG_MOTIFS.narutomaki, SVG_MOTIFS.konohaLeaf, SVG_MOTIFS.shuriken, SVG_MOTIFS.kunai],
+          dividerIcon: SVG_MOTIFS.narutomaki,
+          emptySvg: SVG_MOTIFS.narutomaki,
+          heroBackdrop:
+            '<div class="absolute right-6 top-1 w-52 h-52 opacity-[0.14] anim-float" style="color: #f97316;">' + SVG_MOTIFS.konohaLeaf + '</div>' +
+            '<div class="absolute right-56 top-6 w-16 h-16 opacity-[0.24]" style="color: #fb7185; transform: rotate(12deg);">' + SVG_MOTIFS.narutomaki + '</div>' +
+            '<div class="absolute right-44 top-28 w-12 h-12 opacity-[0.18]" style="color: #f97316; transform: rotate(-25deg);">' + SVG_MOTIFS.kunai + '</div>',
+          footerTag: "KONOHAGAKURE // SHINOBI TREASURY SCROLL"
+        }
+      },
+      kakashi: {
+        title: "ANBU // LEDGER",
+        subtitle: "Copy Ninja Tactical Finance & Stealth Log",
+        eyebrow: "TEAM 7 // COVERT OPERATIONS",
+        headline: "Calculated. Calm. Controlled.",
+        kpiIncome: "Mission Payout",
+        kpiExpense: "Field Expenditure",
+        kpiSavings: "Stealth Reserve",
+        kpiNet: "Net Balance",
+        donutTitle: "Expenditure Analysis",
+        donutSub: "Tactical distribution of field expenses",
+        barTitle: "Operation Cashflow",
+        barSub: "6-month payout, expenditure & reserve tracking",
+        formTitle: "Record Field Report",
+        activityTitle: "Last 7 Days Intel Log",
+        emptyText: "No field expenses recorded.",
+        chartColors: ["#38bdf8", "#ef4444", "#34d399", "#94a3b8", "#f59e0b", "#818cf8", "#0284c7", "#dc2626"],
+        svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" fill="#ef4444"/><circle cx="16" cy="16" r="4" fill="#121619"/><circle cx="16" cy="9" r="1.8" fill="#121619"/><circle cx="10" cy="20" r="1.8" fill="#121619"/><circle cx="22" cy="20" r="1.8" fill="#121619"/></svg>',
+        decorations: {
+          eyebrowIcon: SVG_MOTIFS.sharingan,
+          kpiWatermarks: [SVG_MOTIFS.kakashiMask, SVG_MOTIFS.sharingan, SVG_MOTIFS.chidoriBolt, SVG_MOTIFS.konohaLeaf],
+          kpiBadges: [SVG_MOTIFS.kakashiMask, SVG_MOTIFS.sharingan, SVG_MOTIFS.chidoriBolt, SVG_MOTIFS.konohaLeaf],
+          cardWatermarks: [SVG_MOTIFS.sharingan, SVG_MOTIFS.kakashiMask, SVG_MOTIFS.chidoriBolt, SVG_MOTIFS.sharingan],
+          dividerIcon: SVG_MOTIFS.sharingan,
+          emptySvg: SVG_MOTIFS.kakashiMask,
+          heroBackdrop:
+            '<div class="absolute right-6 top-1 w-52 h-52 opacity-[0.14]" style="color: #38bdf8;">' + SVG_MOTIFS.kakashiMask + '</div>' +
+            '<div class="absolute right-56 top-6 w-20 h-20 opacity-[0.26] anim-spin-slow" style="color: #ef4444;">' + SVG_MOTIFS.sharingan + '</div>' +
+            '<div class="absolute right-44 top-28 w-11 h-11 opacity-[0.2]" style="color: #38bdf8;">' + SVG_MOTIFS.chidoriBolt + '</div>',
+          footerTag: "ANBU BLACK OPS // HATAKE TACTICAL LEDGER"
+        }
+      },
+      harrypotter: {
+        title: "GRINGOTTS LEDGER",
+        subtitle: "Wizarding Treasury & Galleon Accounting Enchantment",
+        eyebrow: "MINISTRY OF MAGIC // VAULT 687",
+        headline: "Every Galleon Accounted For.",
+        kpiIncome: "Galleons Inflow",
+        kpiExpense: "Diagon Alley Spend",
+        kpiSavings: "Gringotts Vault",
+        kpiNet: "Net Wizarding Gold",
+        donutTitle: "Expenditure Enchantment",
+        donutSub: "Where your Galleons & Sickles vanished",
+        barTitle: "Vault Cashflow Chronicle",
+        barSub: "6-moon Galleon inflow, spend & Gringotts reserve",
+        formTitle: "Inscribe Parchment Entry",
+        activityTitle: "Owl Post Ledger (Last 7 Days)",
+        emptyText: "Mischief managed — no expenses yet.",
+        chartColors: ["#d4af37", "#dc2626", "#38bdf8", "#16a34a", "#a855f7", "#f59e0b", "#b45309", "#991b1b"],
+        svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><polygon points="16,4 28,26 4,26" stroke="#d4af37" stroke-width="2"/><circle cx="16" cy="19" r="6" stroke="#d4af37" stroke-width="2"/><line x1="16" y1="4" x2="16" y2="26" stroke="#d4af37" stroke-width="2"/></svg>',
+        decorations: {
+          eyebrowIcon: SVG_MOTIFS.deathlyHallows,
+          kpiWatermarks: [SVG_MOTIFS.goldenSnitch, SVG_MOTIFS.hpGlassesBolt, SVG_MOTIFS.deathlyHallows, SVG_MOTIFS.goldenSnitch],
+          kpiBadges: [SVG_MOTIFS.goldenSnitch, SVG_MOTIFS.hpGlassesBolt, SVG_MOTIFS.deathlyHallows, SVG_MOTIFS.kawaiiSparkle],
+          cardWatermarks: [SVG_MOTIFS.deathlyHallows, SVG_MOTIFS.goldenSnitch, SVG_MOTIFS.hpGlassesBolt, SVG_MOTIFS.deathlyHallows],
+          dividerIcon: SVG_MOTIFS.deathlyHallows,
+          emptySvg: SVG_MOTIFS.goldenSnitch,
+          heroBackdrop:
+            '<div class="absolute right-8 top-2 w-48 h-48 opacity-[0.14]" style="color: #d4af37;">' + SVG_MOTIFS.deathlyHallows + '</div>' +
+            '<div class="absolute right-52 top-8 w-24 h-14 opacity-[0.22] anim-float" style="color: #d4af37;">' + SVG_MOTIFS.goldenSnitch + '</div>' +
+            '<div class="absolute right-44 top-26 w-12 h-12 opacity-[0.18]" style="color: #d4af37;">' + SVG_MOTIFS.hpGlassesBolt + '</div>',
+          footerTag: "GRINGOTTS WIZARDING BANK // DIAGON ALLEY TREASURY"
+        }
+      }
+    };
+
+    // ------------------------------------------------------------------------
+    // 2. CATEGORIES & DEFAULT NATURE MAPPING (Rutin vs Sporadik)
+    // ------------------------------------------------------------------------
+    const CATEGORY_MAP = {
+      expense: [
+        { name: "Makanan Pokok (3x sehari)", defaultNature: "Rutin" },
+        { name: "Transportasi", defaultNature: "Rutin" },
+        { name: "Kas / Arisan", defaultNature: "Rutin" },
+        { name: "Tagihan & Utilitas", defaultNature: "Rutin" },
+        { name: "Jajan & Kopi", defaultNature: "Sporadik" },
+        { name: "Fashion", defaultNature: "Sporadik" },
+        { name: "Makeup & Skincare", defaultNature: "Sporadik" },
+        { name: "Dokter / Kesehatan", defaultNature: "Sporadik" },
+        { name: "Perjadin (Perjalanan Dinas)", defaultNature: "Sporadik" },
+        { name: "Emergency / Darurat", defaultNature: "Sporadik" },
+        { name: "Hura-hura / Hiburan", defaultNature: "Sporadik" },
+        { name: "Lainnya", defaultNature: "Sporadik" }
+      ],
+      income: [
+        { name: "Gaji Pokok" },
+        { name: "Uang Makan" },
+        { name: "Tunjangan Kinerja (Tukin)" },
+        { name: "Bonus / Honor" },
+        { name: "Hasil Investasi / Lainnya" }
+      ],
+      savings: [
+        { name: "Tabungan Rutin Bulanan" },
+        { name: "Dana Darurat" },
+        { name: "Tabungan Impian / Liburan" },
+        { name: "Investasi / Reksadana / Emas" }
+      ]
+    };
+
+    // ------------------------------------------------------------------------
+    // 3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // ------------------------------------------------------------------------
+    const STORAGE_KEY = "dompetku_transactions_v1";
+    const THEME_KEY = "dompetku_theme_v1";
+    const WEBHOOK_KEY = "dompetku_sheets_webhook_v1";
+
+    let state = {
+      theme: localStorage.getItem(THEME_KEY) || "batman",
+      transactions: [],
+      webhookUrl: localStorage.getItem(WEBHOOK_KEY) || "",
+      periodMode: "monthly",
+      selectedMonth: "",
+      selectedYear: "",
+      txType: "expense",
+      activityRangeMode: "7d",
+      customStart: "",
+      customEnd: "",
+      filterType: "all",
+      filterSearch: ""
+    };
+
+    let doughnutChartInstance = null;
+    let barChartInstance = null;
+
+    // ------------------------------------------------------------------------
+    // 4. INITIALIZATION & SEEDING REALISTIC INDONESIAN SAMPLE DATA
+    // ------------------------------------------------------------------------
+    function getLocalDatetimeString(dateObj) {
+      const d = dateObj || new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+
+    function getLocalDateString(dateObj) {
+      const d = dateObj || new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+
+    function generateSampleTransactions() {
+      const now = new Date();
+      const samples = [];
+      const addSample = (daysAgo, hour, type, category, nature, method, amount, note) => {
+        const d = new Date(now);
+        d.setDate(d.getDate() - daysAgo);
+        d.setHours(hour, Math.floor(Math.random() * 50), 0, 0);
+        samples.push({
+          id: "TX-" + Math.random().toString(36).substring(2, 9).toUpperCase(),
+          datetime: getLocalDatetimeString(d),
+          type: type,
+          category: category,
+          nature: type === "expense" ? nature : "-",
+          method: method,
+          amount: amount,
+          note: note
+        });
+      };
+
+      addSample(0, 12, "expense", "Makanan Pokok (3x sehari)", "Rutin", "QRIS", 42000, "Makan siang nasi ayam + es teh");
+      addSample(1, 8, "expense", "Transportasi", "Rutin", "GoPay", 28000, "Ojek ke kantor");
+      addSample(1, 15, "expense", "Jajan & Kopi", "Sporadik", "ShopeePay", 35000, "Kopi susu gula aren");
+      addSample(2, 19, "expense", "Makeup & Skincare", "Sporadik", "ShopeePay", 185000, "Restock sunscreen & facial wash");
+      addSample(3, 10, "savings", "Tabungan Rutin Bulanan", "-", "Transfer Bank", 1500000, "Setoran rutin awal bulan");
+      addSample(4, 9, "income", "Gaji Pokok", "-", "Transfer Bank", 6500000, "Gaji bulanan");
+      addSample(4, 9, "income", "Uang Makan", "-", "Transfer Bank", 750000, "Tunjangan makan bulanan");
+      addSample(4, 9, "income", "Tunjangan Kinerja (Tukin)", "-", "Transfer Bank", 2200000, "Tukin bulan ini");
+      addSample(5, 14, "expense", "Kas / Arisan", "Rutin", "Transfer Bank", 200000, "Kas kantor & arisan bulanan");
+      addSample(6, 17, "expense", "Dokter / Kesehatan", "Sporadik", "Debit / Kartu", 320000, "Konsultasi dokter umum & vitamin");
+      addSample(10, 20, "expense", "Hura-hura / Hiburan", "Sporadik", "QRIS", 150000, "Nonton bioskop akhir pekan");
+      addSample(12, 13, "expense", "Makanan Pokok (3x sehari)", "Rutin", "Tunai", 65000, "Belanja lauk & sayur harian");
+
+      for (let m = 1; m <= 4; m++) {
+        const daysBack = m * 30;
+        addSample(daysBack + 2, 9, "income", "Gaji Pokok", "-", "Transfer Bank", 6500000, "Gaji bulanan");
+        addSample(daysBack + 2, 9, "income", "Tunjangan Kinerja (Tukin)", "-", "Transfer Bank", 2000000, "Tukin");
+        addSample(daysBack + 3, 10, "savings", "Tabungan Rutin Bulanan", "-", "Transfer Bank", 1200000 + m * 100000, "Tabungan bulanan");
+        addSample(daysBack + 5, 12, "expense", "Makanan Pokok (3x sehari)", "Rutin", "QRIS", 1450000, "Rekap makan pokok bulanan");
+        addSample(daysBack + 8, 18, "expense", "Transportasi", "Rutin", "GoPay", 650000, "Transportasi rutin");
+        addSample(daysBack + 12, 15, "expense", "Fashion", "Sporadik", "ShopeePay", 450000, "Beli kemeja kerja");
+      }
+
+      return samples.sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+    }
+
+    function loadTransactions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state.transactions = JSON.parse(raw);
+          return;
+        }
+      } catch (e) {
+        // Fallback to sample data if storage is unavailable or corrupted
+      }
+      state.transactions = generateSampleTransactions();
+      saveTransactions();
+    }
+
+    function saveTransactions() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.transactions));
+      } catch (e) {
+        // Ignore quota errors in restricted sandboxes
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 5. FORMATTING HELPERS & TOAST NOTIFICATIONS
+    // ------------------------------------------------------------------------
+    function formatRupiah(num) {
+      const val = Number(num) || 0;
+      const prefix = val < 0 ? "-Rp " : "Rp ";
+      return prefix + Math.abs(val).toLocaleString("id-ID");
+    }
+
+    function formatDisplayDateTime(isoStr) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      }) + " • " + d.toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function showToast(message, type) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = "theme-card px-4 py-3 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 pointer-events-auto shadow-lg";
+      const accent = type === "error" ? "var(--color-expense)" : "var(--accent-primary)";
+      toast.style.borderLeft = "4px solid " + accent;
+      toast.innerHTML = "<span>" + message + "</span><button type=\"button\" class=\"opacity-60 hover:opacity-100 font-bold cursor-pointer\">✕</button>";
+      toast.querySelector("button").onclick = () => toast.remove();
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 4000);
+    }
+
+    // ------------------------------------------------------------------------
+    // 6. THEME APPLICATION ENGINE (Geometry, Fonts, Copy, SVGs, Charts)
+    // ------------------------------------------------------------------------
+    function applyTheme(themeKey) {
+      const validKey = THEME_CONFIG[themeKey] ? themeKey : "default";
+      const cfg = THEME_CONFIG[validKey];
+      state.theme = validKey;
+      try {
+        localStorage.setItem(THEME_KEY, validKey);
+      } catch (e) {}
+
+      document.documentElement.setAttribute("data-theme", validKey);
+
+      const selectorEl = document.getElementById("theme-selector");
+      if (selectorEl && selectorEl.value !== validKey) {
+        selectorEl.value = validKey;
+      }
+
+      // Update Top Branding & Emblem
+      document.getElementById("brand-emblem").innerHTML = cfg.svg;
+      document.getElementById("brand-title").textContent = cfg.title;
+      document.getElementById("brand-subtitle").textContent = cfg.subtitle;
+
+      // Update Hero Copy
+      document.getElementById("hero-eyebrow").textContent = cfg.eyebrow;
+      document.getElementById("hero-headline").textContent = cfg.headline;
+
+      // Render Theme-Specific Silhouettes, Watermarks, Badges & Dividers
+      renderThemeDecorations(cfg);
+
+      // Update KPI Titles
+      document.getElementById("label-kpi-income").textContent = cfg.kpiIncome;
+      document.getElementById("label-kpi-expense").textContent = cfg.kpiExpense;
+      document.getElementById("label-kpi-savings").textContent = cfg.kpiSavings;
+      document.getElementById("label-kpi-net").textContent = cfg.kpiNet;
+
+      // Update Section & Chart Headers
+      document.getElementById("chart-donut-title").textContent = cfg.donutTitle;
+      document.getElementById("chart-donut-sub").textContent = cfg.donutSub;
+      document.getElementById("chart-bar-title").textContent = cfg.barTitle;
+      document.getElementById("chart-bar-sub").textContent = cfg.barSub;
+      document.getElementById("form-section-title").textContent = cfg.formTitle;
+      document.getElementById("activity-section-title").textContent = cfg.activityTitle;
+      document.getElementById("donut-empty-text").textContent = cfg.emptyText;
+
+      // Re-render Charts & Active Tabs so colors match new theme immediately
+      updateTxTypeUI();
+      renderDashboard();
+    }
+
+    function renderThemeDecorations(cfg) {
+      const dec = cfg.decorations;
+      if (!dec) return;
+
+      // 1. Hero Backdrop Silhouette & Floating Accents
+      const heroBackdrop = document.getElementById("hero-backdrop-art");
+      if (heroBackdrop) heroBackdrop.innerHTML = dec.heroBackdrop || "";
+
+      // 2. Eyebrow Mini Icon
+      const eyebrowIcon = document.getElementById("hero-eyebrow-icon");
+      if (eyebrowIcon) {
+        eyebrowIcon.style.color = "var(--accent-primary)";
+        eyebrowIcon.innerHTML = dec.eyebrowIcon || "";
+      }
+
+      // 3. KPI Card Watermarks & Corner Badges
+      for (let i = 0; i < 4; i++) {
+        const wmEl = document.getElementById("watermark-kpi-" + i);
+        if (wmEl && dec.kpiWatermarks[i]) {
+          wmEl.style.color = "var(--accent-primary)";
+          wmEl.innerHTML = dec.kpiWatermarks[i];
+        }
+        const badgeEl = document.getElementById("badge-kpi-" + i);
+        if (badgeEl && dec.kpiBadges[i]) {
+          const b = dec.kpiBadges[i];
+          badgeEl.innerHTML = b.indexOf("<svg") === 0
+            ? '<span class="w-4 h-4 inline-flex items-center justify-center">' + b + '</span>'
+            : b;
+        }
+      }
+
+      // 4. Chart, Input & Activity Card Watermarks
+      const cardIds = ["watermark-chart-donut", "watermark-chart-bar", "watermark-input-card", "watermark-activity-card"];
+      cardIds.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el && dec.cardWatermarks[idx]) {
+          el.style.color = "var(--accent-primary)";
+          el.innerHTML = dec.cardWatermarks[idx];
+        }
+      });
+
+      // 5. Section Header Ornaments
+      const formOrn = document.getElementById("form-title-ornament");
+      if (formOrn) {
+        formOrn.style.color = "var(--accent-primary)";
+        formOrn.innerHTML = '<span class="w-5 h-5 inline-flex">' + dec.dividerIcon + '</span>';
+      }
+      const actOrn = document.getElementById("activity-title-ornament");
+      if (actOrn) {
+        actOrn.style.color = "var(--accent-primary)";
+        actOrn.innerHTML = '<span class="w-5 h-5 inline-flex">' + dec.eyebrowIcon + '</span>';
+      }
+
+      // 6. Centered Thematic Dividers Between Sections
+      const buildDividerHtml = () =>
+        '<div class="h-[1px] flex-1 max-w-[160px]" style="background: linear-gradient(to right, transparent, var(--border-color));"></div>' +
+        '<div class="w-7 h-7 flex items-center justify-center opacity-80" style="color: var(--accent-primary);">' + dec.dividerIcon + '</div>' +
+        '<div class="h-[1px] flex-1 max-w-[160px]" style="background: linear-gradient(to left, transparent, var(--border-color));"></div>';
+
+      const div1 = document.getElementById("section-divider-1");
+      const div2 = document.getElementById("section-divider-2");
+      if (div1) div1.innerHTML = buildDividerHtml();
+      if (div2) div2.innerHTML = buildDividerHtml();
+
+      // 7. Empty State Illustration
+      const emptySvgEl = document.getElementById("donut-empty-svg");
+      if (emptySvgEl) {
+        emptySvgEl.style.color = "var(--accent-primary)";
+        emptySvgEl.innerHTML = dec.emptySvg || "";
+      }
+
+      // 8. Footer Emblem & Tag
+      const footerEl = document.getElementById("theme-footer-art");
+      if (footerEl) {
+        footerEl.innerHTML =
+          '<div class="w-7 h-7" style="color: var(--accent-primary);">' + dec.dividerIcon + '</div>' +
+          '<p class="text-[11px] font-display tracking-wider" style="color: var(--text-muted);">' + dec.footerTag + '</p>';
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 7. PERIOD FILTERING & DASHBOARD KPI / CHART RENDERING
+    // ------------------------------------------------------------------------
+    function initPeriodSelectors() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      state.selectedMonth = now.getFullYear() + "-" + pad(now.getMonth() + 1);
+      state.selectedYear = String(now.getFullYear());
+
+      const monthInput = document.getElementById("period-month");
+      monthInput.value = state.selectedMonth;
+
+      const yearSelect = document.getElementById("period-year");
+      const currentYear = now.getFullYear();
+      yearSelect.innerHTML = "";
+      for (let y = currentYear + 1; y >= currentYear - 5; y--) {
+        const opt = document.createElement("option");
+        opt.value = String(y);
+        opt.textContent = "Tahun " + y;
+        if (String(y) === state.selectedYear) opt.selected = true;
+        yearSelect.appendChild(opt);
+      }
+
+      setQuickActivityRange("7d", false);
+    }
+
+    function getTransactionsInActivePeriod() {
+      return state.transactions.filter((tx) => {
+        if (!tx.datetime) return false;
+        if (state.periodMode === "monthly") {
+          return tx.datetime.indexOf(state.selectedMonth) === 0;
+        }
+        return tx.datetime.indexOf(state.selectedYear) === 0;
+      });
+    }
+
+    function renderDashboard() {
+      const periodTxs = getTransactionsInActivePeriod();
+
+      const captionEl = document.getElementById("hero-period-caption");
+      if (state.periodMode === "monthly") {
+        const parts = state.selectedMonth.split("-");
+        const monthName = new Date(Number(parts[0]), Number(parts[1]) - 1, 1).toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+        captionEl.textContent = "Ringkasan Bulanan • " + monthName;
+        document.getElementById("bar-period-badge").textContent = "6 Bulan Terakhir";
+      } else {
+        captionEl.textContent = "Ringkasan Tahunan • Tahun " + state.selectedYear;
+        document.getElementById("bar-period-badge").textContent = "Jan – Des " + state.selectedYear;
+      }
+
+      let totalIncome = 0;
+      let totalExpense = 0;
+      let totalSavings = 0;
+      let rutinTotal = 0;
+      let sporadikTotal = 0;
+      const expenseByCategory = {};
+
+      periodTxs.forEach((tx) => {
+        const amt = Number(tx.amount) || 0;
+        if (tx.type === "income") {
+          totalIncome += amt;
+        } else if (tx.type === "expense") {
+          totalExpense += amt;
+          expenseByCategory[tx.category] = (expenseByCategory[tx.category] || 0) + amt;
+          if (tx.nature === "Rutin") rutinTotal += amt;
+          else sporadikTotal += amt;
+        } else if (tx.type === "savings") {
+          totalSavings += amt;
+        }
+      });
+
+      const netCashflow = totalIncome - totalExpense - totalSavings;
+
+      document.getElementById("kpi-income").textContent = formatRupiah(totalIncome);
+      document.getElementById("kpi-expense").textContent = formatRupiah(totalExpense);
+      document.getElementById("kpi-savings").textContent = formatRupiah(totalSavings);
+      document.getElementById("kpi-net").textContent = formatRupiah(netCashflow);
+
+      const totalNature = rutinTotal + sporadikTotal;
+      const rutinPct = totalNature > 0 ? Math.round((rutinTotal / totalNature) * 100) : 0;
+      const sporadikPct = totalNature > 0 ? 100 - rutinPct : 0;
+
+      document.getElementById("label-rutin").textContent = "Rutin: " + formatRupiah(rutinTotal) + " (" + rutinPct + "%)";
+      document.getElementById("label-sporadik").textContent = "Sporadik: " + formatRupiah(sporadikTotal) + " (" + sporadikPct + "%)";
+      document.getElementById("bar-rutin").style.width = totalNature > 0 ? rutinPct + "%" : "50%";
+      document.getElementById("bar-sporadik").style.width = totalNature > 0 ? sporadikPct + "%" : "50%";
+
+      renderCharts(expenseByCategory);
+      renderActivityTable();
+    }
+
+    function renderCharts(expenseByCategory) {
+      if (typeof Chart === "undefined") return;
+
+      try {
+        const cfg = THEME_CONFIG[state.theme] || THEME_CONFIG.default;
+        const styles = getComputedStyle(document.documentElement);
+        const textColor = styles.getPropertyValue("--text-secondary").trim() || "#94a3b8";
+        const gridColor = styles.getPropertyValue("--border-color").trim() || "rgba(148,163,184,0.15)";
+        const fontFamily = styles.getPropertyValue("--font-mono").trim() || "Inter";
+
+        // 1. DOUGHNUT CHART
+        const donutLabels = Object.keys(expenseByCategory);
+        const donutValues = Object.values(expenseByCategory);
+        const emptyEl = document.getElementById("donut-empty-state");
+
+        if (doughnutChartInstance) {
+          doughnutChartInstance.destroy();
+          doughnutChartInstance = null;
+        }
+
+        if (donutLabels.length === 0) {
+          emptyEl.classList.remove("hidden");
+        } else {
+          emptyEl.classList.add("hidden");
+        }
+
+        const donutCanvas = document.getElementById("expenseDoughnutChart");
+        if (donutCanvas) {
+          const donutCtx = donutCanvas.getContext("2d");
+          doughnutChartInstance = new Chart(donutCtx, {
+            type: "doughnut",
+            data: {
+              labels: donutLabels,
+              datasets: [{
+                data: donutValues,
+                backgroundColor: cfg.chartColors,
+                borderColor: styles.getPropertyValue("--bg-card").trim() || "#111827",
+                borderWidth: 2,
+                hoverOffset: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: state.theme === "batman" || state.theme === "futuristik" ? "68%" : "60%",
+              plugins: {
+                legend: {
+                  position: "bottom",
+                  labels: {
+                    color: textColor,
+                    font: { family: fontFamily, size: 11 },
+                    boxWidth: 10,
+                    padding: 12
+                  }
+                },
+                tooltip: {
+                  callbacks: {
+                    label: (ctx) => " " + ctx.label + ": " + formatRupiah(ctx.raw)
+                  }
+                }
+              }
+            }
+          });
+        }
+
+        // 2. BAR CHART
+        const buckets = [];
+        if (state.periodMode === "monthly") {
+          const parts = state.selectedMonth.split("-").map(Number);
+          const refYear = parts[0];
+          const refMonth = parts[1];
+          for (let i = 5; i >= 0; i--) {
+            const d = new Date(refYear, refMonth - 1 - i, 1);
+            const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+            const label = d.toLocaleDateString("id-ID", { month: "short", year: "2-digit" });
+            buckets.push({ key: key, label: label, income: 0, expense: 0, savings: 0 });
+          }
+        } else {
+          for (let m = 0; m < 12; m++) {
+            const d = new Date(Number(state.selectedYear), m, 1);
+            const key = state.selectedYear + "-" + String(m + 1).padStart(2, "0");
+            const label = d.toLocaleDateString("id-ID", { month: "short" });
+            buckets.push({ key: key, label: label, income: 0, expense: 0, savings: 0 });
+          }
+        }
+
+        state.transactions.forEach((tx) => {
+          const txMonth = tx.datetime ? tx.datetime.slice(0, 7) : "";
+          const bucket = buckets.find((b) => b.key === txMonth);
+          if (bucket) {
+            const amt = Number(tx.amount) || 0;
+            if (tx.type === "income") bucket.income += amt;
+            else if (tx.type === "expense") bucket.expense += amt;
+            else if (tx.type === "savings") bucket.savings += amt;
+          }
+        });
+
+        if (barChartInstance) {
+          barChartInstance.destroy();
+          barChartInstance = null;
+        }
+
+        const barCanvas = document.getElementById("cashflowBarChart");
+        if (barCanvas) {
+          const barCtx = barCanvas.getContext("2d");
+          const barRadius = state.theme === "batman" || state.theme === "futuristik" ? 0 : 6;
+
+          barChartInstance = new Chart(barCtx, {
+            type: "bar",
+            data: {
+              labels: buckets.map((b) => b.label),
+              datasets: [
+                {
+                  label: "Pemasukan",
+                  data: buckets.map((b) => b.income),
+                  backgroundColor: styles.getPropertyValue("--color-income").trim() || "#10b981",
+                  borderRadius: barRadius
+                },
+                {
+                  label: "Pengeluaran",
+                  data: buckets.map((b) => b.expense),
+                  backgroundColor: styles.getPropertyValue("--color-expense").trim() || "#ef4444",
+                  borderRadius: barRadius
+                },
+                {
+                  label: "Tabungan",
+                  data: buckets.map((b) => b.savings),
+                  backgroundColor: styles.getPropertyValue("--color-savings").trim() || "#6366f1",
+                  borderRadius: barRadius
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: "index", intersect: false },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: textColor, font: { family: fontFamily, size: 11 } }
+                },
+                y: {
+                  beginAtZero: true,
+                  grid: { color: gridColor },
+                  ticks: {
+                    color: textColor,
+                    font: { family: fontFamily, size: 11 },
+                    callback: (val) => val >= 1000000 ? (val / 1000000).toFixed(1) + "jt" : val >= 1000 ? (val / 1000) + "rb" : val
+                  }
+                }
+              },
+              plugins: {
+                legend: {
+                  position: "bottom",
+                  labels: { color: textColor, font: { family: fontFamily, size: 11 }, usePointStyle: true }
+                },
+                tooltip: {
+                  callbacks: {
+                    label: (ctx) => " " + ctx.dataset.label + ": " + formatRupiah(ctx.raw)
+                  }
+                }
+              }
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("Chart render fallback:", err);
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 8. TRANSACTION INPUT FORM LOGIC
+    // ------------------------------------------------------------------------
+    function updateTxTypeUI() {
+      document.querySelectorAll(".tx-type-btn").forEach((btn) => {
+        const isActive = btn.dataset.txType === state.txType;
+        if (isActive) {
+          btn.style.backgroundColor = "var(--accent-primary)";
+          btn.style.color = ["batman", "futuristik", "harrypotter"].indexOf(state.theme) !== -1 ? "#090b10" : "#ffffff";
+        } else {
+          btn.style.backgroundColor = "transparent";
+          btn.style.color = "var(--text-secondary)";
+        }
+      });
+
+      const catSelect = document.getElementById("tx-category");
+      const list = CATEGORY_MAP[state.txType] || [];
+      catSelect.innerHTML = "";
+      list.forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item.name;
+        opt.textContent = item.name;
+        catSelect.appendChild(opt);
+      });
+
+      const natureWrapper = document.getElementById("nature-wrapper");
+      const notesWrapper = document.getElementById("notes-wrapper");
+      if (state.txType === "expense") {
+        natureWrapper.classList.remove("hidden");
+        notesWrapper.classList.remove("lg:col-span-9");
+        notesWrapper.classList.add("lg:col-span-5");
+        syncDefaultNatureForCategory();
+      } else {
+        natureWrapper.classList.add("hidden");
+        notesWrapper.classList.remove("lg:col-span-5");
+        notesWrapper.classList.add("lg:col-span-9");
+      }
+    }
+
+    function syncDefaultNatureForCategory() {
+      if (state.txType !== "expense") return;
+      const selectedCat = document.getElementById("tx-category").value;
+      const found = CATEGORY_MAP.expense.find((c) => c.name === selectedCat);
+      if (found && found.defaultNature) {
+        const radio = document.querySelector('input[name="tx-nature"][value="' + found.defaultNature + '"]');
+        if (radio) radio.checked = true;
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 9. ACTIVITY TABLE & DATE RANGE FILTERING (DEFAULT: LAST 7 DAYS)
+    // ------------------------------------------------------------------------
+    function setQuickActivityRange(mode, shouldRender) {
+      state.activityRangeMode = mode;
+      const startInput = document.getElementById("filter-start-date");
+      const endInput = document.getElementById("filter-end-date");
+      const now = new Date();
+
+      document.querySelectorAll(".range-pill-btn").forEach((btn) => {
+        if (btn.dataset.range === mode) {
+          btn.classList.remove("theme-btn-secondary");
+          btn.classList.add("theme-btn-primary");
+        } else {
+          btn.classList.remove("theme-btn-primary");
+          btn.classList.add("theme-btn-secondary");
+        }
+      });
+
+      if (mode === "7d") {
+        const sevenDaysAgo = new Date(now);
+        sevenDaysAgo.setDate(now.getDate() - 7);
+        state.customStart = getLocalDateString(sevenDaysAgo);
+        state.customEnd = getLocalDateString(now);
+        startInput.value = state.customStart;
+        endInput.value = state.customEnd;
+      } else if (mode === "period") {
+        if (state.periodMode === "monthly") {
+          const parts = state.selectedMonth.split("-").map(Number);
+          const firstDay = new Date(parts[0], parts[1] - 1, 1);
+          const lastDay = new Date(parts[0], parts[1], 0);
+          state.customStart = getLocalDateString(firstDay);
+          state.customEnd = getLocalDateString(lastDay);
+        } else {
+          state.customStart = state.selectedYear + "-01-01";
+          state.customEnd = state.selectedYear + "-12-31";
+        }
+        startInput.value = state.customStart;
+        endInput.value = state.customEnd;
+      } else if (mode === "all") {
+        state.customStart = "";
+        state.customEnd = "";
+        startInput.value = "";
+        endInput.value = "";
+      }
+
+      if (shouldRender) renderActivityTable();
+    }
+
+    function renderActivityTable() {
+      const tbody = document.getElementById("activity-table-body");
+      const searchLower = state.filterSearch.trim().toLowerCase();
+
+      const filtered = state.transactions
+        .filter((tx) => {
+          const txDateOnly = tx.datetime ? tx.datetime.slice(0, 10) : "";
+          if (state.customStart && txDateOnly < state.customStart) return false;
+          if (state.customEnd && txDateOnly > state.customEnd) return false;
+          if (state.filterType !== "all" && tx.type !== state.filterType) return false;
+          if (searchLower) {
+            const hay = (tx.category + " " + tx.note + " " + tx.method + " " + tx.nature).toLowerCase();
+            if (hay.indexOf(searchLower) === -1) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+
+      tbody.innerHTML = "";
+      let sumShown = 0;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML =
+          '<tr>' +
+            '<td colspan="8" class="py-10 px-4 text-center text-xs sm:text-sm" style="color: var(--text-muted);">' +
+              'Tidak ada aktivitas transaksi pada rentang tanggal / filter yang dipilih.' +
+            '</td>' +
+          '</tr>';
+      } else {
+        filtered.forEach((tx) => {
+          const amt = Number(tx.amount) || 0;
+          if (tx.type === "income") sumShown += amt;
+          else sumShown -= amt;
+
+          const typeLabel = tx.type === "income" ? "Pemasukan" : tx.type === "savings" ? "Tabungan" : "Pengeluaran";
+          const typeColor = tx.type === "income" ? "var(--color-income)" : tx.type === "savings" ? "var(--color-savings)" : "var(--color-expense)";
+          const sign = tx.type === "income" ? "+" : "-";
+
+          const natureBadge = tx.type === "expense"
+            ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded-full theme-card-alt" style="color: ' + (tx.nature === "Rutin" ? "var(--accent-primary)" : "var(--color-expense)") + ';">' + tx.nature + '</span>'
+            : '<span style="color: var(--text-muted);">—</span>';
+
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-black/5 dark:hover:bg-white/5 transition";
+          tr.innerHTML =
+            '<td class="py-3 px-4 font-num text-xs whitespace-nowrap">' + formatDisplayDateTime(tx.datetime) + '</td>' +
+            '<td class="py-3 px-4 font-bold text-xs whitespace-nowrap" style="color: ' + typeColor + ';">' + typeLabel + '</td>' +
+            '<td class="py-3 px-4 font-semibold whitespace-nowrap">' + tx.category + '</td>' +
+            '<td class="py-3 px-4 whitespace-nowrap">' + natureBadge + '</td>' +
+            '<td class="py-3 px-4 text-xs whitespace-nowrap"><span class="px-2 py-0.5 theme-card-alt font-medium">' + tx.method + '</span></td>' +
+            '<td class="py-3 px-4 text-xs max-w-[220px] truncate" style="color: var(--text-secondary);" title="' + (tx.note || "") + '">' + (tx.note || "—") + '</td>' +
+            '<td class="py-3 px-4 text-right font-num font-bold whitespace-nowrap" style="color: ' + typeColor + ';">' + sign + formatRupiah(amt) + '</td>' +
+            '<td class="py-3 px-4 text-center"><button type="button" data-del-id="' + tx.id + '" class="text-xs font-bold px-2 py-1 rounded hover:opacity-80 cursor-pointer" style="color: var(--color-expense);" title="Hapus transaksi">Hapus</button></td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("table-count-text").textContent = "Menampilkan " + filtered.length + " transaksi";
+      document.getElementById("table-filtered-total").textContent = "Arus bersih tampil: " + formatRupiah(sumShown);
+    }
+
+    // ------------------------------------------------------------------------
+    // 10. GOOGLE SHEETS WEBHOOK SYNC (POST & GET)
+    // ------------------------------------------------------------------------
+    function updateSyncBadge() {
+      const badge = document.getElementById("sync-status-badge");
+      if (state.webhookUrl) {
+        badge.textContent = "🟢 Sheets Connected";
+        badge.style.color = "var(--color-income)";
+      } else {
+        badge.textContent = "Local Storage";
+        badge.style.color = "var(--text-secondary)";
+      }
+    }
+
+    async function syncToGoogleSheets(payload) {
+      if (!state.webhookUrl) return;
+      try {
+        await fetch(state.webhookUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        showToast("Terkirim ke Google Sheets!", "info");
+      } catch (err) {
+        showToast("Tersimpan lokal (gagal kirim ke Sheets).", "error");
+      }
+    }
+
+    async function pullFromGoogleSheets() {
+      if (!state.webhookUrl) {
+        showToast("Masukkan Web App URL terlebih dahulu.", "error");
+        return;
+      }
+      try {
+        showToast("Mengambil data dari Google Sheets...");
+        const res = await fetch(state.webhookUrl);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          state.transactions = data.map((item) => ({
+            id: item.id || "TX-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
+            datetime: item.datetime,
+            type: item.type,
+            category: item.category,
+            nature: item.nature || "-",
+            method: item.method || "QRIS",
+            amount: Number(item.amount) || 0,
+            note: item.note || ""
+          }));
+          saveTransactions();
+          renderDashboard();
+          showToast("Berhasil menarik " + state.transactions.length + " data dari Sheets!");
+        } else {
+          showToast("Spreadsheet masih kosong atau format belum sesuai.", "error");
+        }
+      } catch (err) {
+        showToast("Gagal menarik data. Pastikan Web App diakses sebagai 'Anyone'.", "error");
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 11. EVENT LISTENERS & BOOTSTRAP
+    // ------------------------------------------------------------------------
+    function initApp() {
+      loadTransactions();
+      initPeriodSelectors();
+
+      document.getElementById("tx-datetime").value = getLocalDatetimeString();
+
+      const themeSelector = document.getElementById("theme-selector");
+      themeSelector.value = state.theme;
+      themeSelector.addEventListener("change", (e) => applyTheme(e.target.value));
+
+      document.getElementById("period-mode").addEventListener("change", (e) => {
+        state.periodMode = e.target.value;
+        const monthInput = document.getElementById("period-month");
+        const yearSelect = document.getElementById("period-year");
+        if (state.periodMode === "monthly") {
+          monthInput.classList.remove("hidden");
+          yearSelect.classList.add("hidden");
+        } else {
+          monthInput.classList.add("hidden");
+          yearSelect.classList.remove("hidden");
+        }
+        if (state.activityRangeMode === "period") setQuickActivityRange("period", false);
+        renderDashboard();
+      });
+
+      document.getElementById("period-month").addEventListener("change", (e) => {
+        state.selectedMonth = e.target.value;
+        if (state.activityRangeMode === "period") setQuickActivityRange("period", false);
+        renderDashboard();
+      });
+
+      document.getElementById("period-year").addEventListener("change", (e) => {
+        state.selectedYear = e.target.value;
+        if (state.activityRangeMode === "period") setQuickActivityRange("period", false);
+        renderDashboard();
+      });
+
+      document.querySelectorAll(".tx-type-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.txType = btn.dataset.txType;
+          updateTxTypeUI();
+        });
+      });
+
+      document.getElementById("tx-category").addEventListener("change", syncDefaultNatureForCategory);
+
+      document.getElementById("refresh-time-btn").addEventListener("click", () => {
+        document.getElementById("tx-datetime").value = getLocalDatetimeString();
+      });
+
+      document.getElementById("transaction-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const datetimeVal = document.getElementById("tx-datetime").value || getLocalDatetimeString();
+        const amountVal = Number(document.getElementById("tx-amount").value);
+        const categoryVal = document.getElementById("tx-category").value;
+        const methodVal = document.getElementById("tx-method").value;
+        const noteVal = document.getElementById("tx-note").value.trim();
+        const natureEl = document.querySelector('input[name="tx-nature"]:checked');
+        const natureVal = state.txType === "expense" && natureEl ? natureEl.value : "-";
+
+        if (!amountVal || amountVal <= 0) {
+          showToast("Masukkan nominal transaksi yang valid.", "error");
+          return;
+        }
+
+        const newTx = {
+          id: "TX-" + Date.now().toString(36).toUpperCase(),
+          datetime: datetimeVal,
+          type: state.txType,
+          category: categoryVal,
+          nature: natureVal,
+          method: methodVal,
+          amount: amountVal,
+          note: noteVal
+        };
+
+        state.transactions.unshift(newTx);
+        saveTransactions();
+
+        document.getElementById("tx-amount").value = "";
+        document.getElementById("tx-note").value = "";
+        document.getElementById("tx-datetime").value = getLocalDatetimeString();
+
+        renderDashboard();
+        showToast("Berhasil mencatat " + categoryVal + " (" + formatRupiah(amountVal) + ")!");
+
+        await syncToGoogleSheets(newTx);
+      });
+
+      document.querySelectorAll(".range-pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setQuickActivityRange(btn.dataset.range, true));
+      });
+
+      document.getElementById("filter-start-date").addEventListener("change", (e) => {
+        state.customStart = e.target.value;
+        state.activityRangeMode = "custom";
+        renderActivityTable();
+      });
+
+      document.getElementById("filter-end-date").addEventListener("change", (e) => {
+        state.customEnd = e.target.value;
+        state.activityRangeMode = "custom";
+        renderActivityTable();
+      });
+
+      document.getElementById("filter-type").addEventListener("change", (e) => {
+        state.filterType = e.target.value;
+        renderActivityTable();
+      });
+
+      document.getElementById("filter-search").addEventListener("input", (e) => {
+        state.filterSearch = e.target.value;
+        renderActivityTable();
+      });
+
+      document.getElementById("activity-table-body").addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-del-id]");
+        if (!delBtn) return;
+        const id = delBtn.dataset.delId;
+        state.transactions = state.transactions.filter((t) => t.id !== id);
+        saveTransactions();
+        renderDashboard();
+        showToast("Transaksi dihapus.");
+      });
+
+      const modal = document.getElementById("settings-modal");
+      document.getElementById("sheets-webhook-url").value = state.webhookUrl;
+      updateSyncBadge();
+
+      document.getElementById("open-settings-btn").addEventListener("click", () => {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+
+      document.getElementById("close-settings-btn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+
+      document.getElementById("save-webhook-btn").addEventListener("click", () => {
+        state.webhookUrl = document.getElementById("sheets-webhook-url").value.trim();
+        try {
+          localStorage.setItem(WEBHOOK_KEY, state.webhookUrl);
+        } catch (e) {}
+        updateSyncBadge();
+        showToast("URL Google Sheets disimpan!");
+      });
+
+      document.getElementById("pull-sheets-btn").addEventListener("click", pullFromGoogleSheets);
+
+      document.getElementById("push-all-sheets-btn").addEventListener("click", async () => {
+        if (!state.webhookUrl) {
+          showToast("Masukkan Web App URL terlebih dahulu.", "error");
+          return;
+        }
+        await syncToGoogleSheets(state.transactions);
+      });
+
+      document.getElementById("copy-gas-btn").addEventListener("click", () => {
+        const text = document.getElementById("gas-code-block").textContent;
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        showToast("Kode Apps Script berhasil dicopy!");
+      });
+
+      document.getElementById("export-csv-btn").addEventListener("click", () => {
+        const headers = ["ID,TanggalWaktu,Tipe,Kategori,Sifat,Metode,Nominal,Catatan"];
+        const rows = state.transactions.map((t) =>
+          '"' + t.id + '","' + t.datetime + '","' + t.type + '","' + t.category + '","' + t.nature + '","' + t.method + '",' + t.amount + ',"' + (t.note || "").replace(/"/g, '""') + '"'
+        );
+        const blob = new Blob([headers.concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "dompetku_" + getLocalDateString() + ".csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("File CSV berhasil diunduh!");
+      });
+
+      document.getElementById("seed-demo-btn").addEventListener("click", () => {
+        state.transactions = generateSampleTransactions();
+        saveTransactions();
+        renderDashboard();
+        showToast("Contoh data realistis berhasil dimuat!");
+      });
+
+      document.getElementById("clear-data-btn").addEventListener("click", () => {
+        state.transactions = [];
+        saveTransactions();
+        renderDashboard();
+        showToast("Seluruh data lokal telah dikosongkan.");
+      });
+
+      // Apply Initial Theme & Render Everything
+      applyTheme(state.theme);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
